@@ -1,0 +1,107 @@
+# valid
+
+## glu.valid.type
+
+```lua
+glu.valid.type(value, expected_type, argument_index, nil_allowed)
+```
+
+Parameters:
+
+- `value`: The value to validate. (Required)
+- `expected_type`: The expected type of the value. (Required)
+- `argument_index`: The index of the argument. (Required)
+- `nil_allowed`: Whether nil is allowed (default false). (Optional)
+
+Validates the type of a value.
+
+Example:
+
+```lua
+glu.valid.type(123, "number", 1)
+```
+
+Returns:
+
+```lua
+nil
+```
+
+## glu.valid.rgb_table
+
+```lua
+glu.valid.rgb_table(colour, argument_index, nil_allowed)
+```
+
+Parameters:
+
+- `colour`: The RGB color table to validate. (Required)
+- `argument_index`: The index of the argument. (Required)
+- `nil_allowed`: Whether nil is allowed (default false). (Optional)
+
+Validates an RGB color table, ensuring it has three elements, and that each element is a number between 0 and 255.
+
+Example:
+
+```lua
+glu.valid.rgb_table({255, 0, 0}, 1)
+```
+
+Returns:
+
+```lua
+nil
+```
+
+## glu.valid.not_empty
+
+```lua
+glu.valid.not_empty(value, argument_index, nil_allowed)
+```
+
+Parameters:
+
+- `value`: The value to validate. (Required)
+- `argument_index`: The index of the argument. (Required)
+- `nil_allowed`: Whether nil is allowed (default false). (Optional)
+
+Validates that the value is not empty.
+
+Example:
+
+```lua
+glu.valid.not_empty("Hello", 1)
+```
+
+Returns:
+
+```lua
+nil
+```
+
+## glu.valid.uniform_type
+
+```lua
+glu.valid.uniform_type(value, expected_type, argument_index, nil_allowed)
+```
+
+Parameters:
+
+- `value`: The value to validate. (Required)
+- `expected_type`: The expected type of the value. (Required)
+- `argument_index`: The index of the argument. (Required)
+- `nil_allowed`: Whether nil is allowed (default false). (Optional)
+
+Validates that all elements in the table are of the same type.
+
+Example:
+
+```lua
+glu.valid.uniform_type(123, "number", 1)
+```
+
+Returns:
+
+```lua
+nil
+```
