@@ -1,9 +1,9 @@
 # valid
 
-## glu.valid.type
+## glu.valid:type
 
 ```lua
-glu.valid.type(value, expected_type, argument_index, nil_allowed)
+glu.valid:type(value, expected_type, argument_index, nil_allowed)
 ```
 
 Parameters:
@@ -18,7 +18,7 @@ Validates the type of a value.
 Example:
 
 ```lua
-glu.valid.type(123, "number", 1)
+glu.valid:type(123, "number", 1)
 ```
 
 Returns:
@@ -27,10 +27,10 @@ Returns:
 nil
 ```
 
-## glu.valid.rgb_table
+## glu.valid:rgb_table
 
 ```lua
-glu.valid.rgb_table(colour, argument_index, nil_allowed)
+glu.valid:rgb_table(colour, argument_index, nil_allowed)
 ```
 
 Parameters:
@@ -44,7 +44,7 @@ Validates an RGB color table, ensuring it has three elements, and that each elem
 Example:
 
 ```lua
-glu.valid.rgb_table({255, 0, 0}, 1)
+glu.valid:rgb_table({255, 0, 0}, 1)
 ```
 
 Returns:
@@ -53,10 +53,10 @@ Returns:
 nil
 ```
 
-## glu.valid.not_empty
+## glu.valid:not_empty
 
 ```lua
-glu.valid.not_empty(value, argument_index, nil_allowed)
+glu.valid:not_empty(value, argument_index, nil_allowed)
 ```
 
 Parameters:
@@ -70,7 +70,7 @@ Validates that the value is not empty.
 Example:
 
 ```lua
-glu.valid.not_empty("Hello", 1)
+glu.valid:not_empty("Hello", 1)
 ```
 
 Returns:
@@ -79,10 +79,10 @@ Returns:
 nil
 ```
 
-## glu.valid.uniform_type
+## glu.valid:uniform_type
 
 ```lua
-glu.valid.uniform_type(value, expected_type, argument_index, nil_allowed)
+glu.valid:uniform_type(value, expected_type, argument_index, nil_allowed)
 ```
 
 Parameters:
@@ -97,7 +97,34 @@ Validates that all elements in the table are of the same type.
 Example:
 
 ```lua
-glu.valid.uniform_type(123, "number", 1)
+glu.valid:uniform_type(123, "number", 1)
+```
+
+Returns:
+
+```lua
+nil
+```
+
+## glu.valid.regex
+
+```lua
+glu.valid:regex(value, pattern, argument_index, nil_allowed)
+```
+
+Parameters:
+
+- `value`: The value to validate. (Required)
+- `pattern`: The pattern to validate against. (Required)
+- `argument_index`: The index of the argument. (Required)
+- `nil_allowed`: Whether nil is allowed (default false). (Optional)
+
+Validates that the value matches the pattern using the rex library (PCRE).
+
+Example:
+
+```lua
+glu.valid:regex("http://example.com", glu.regex.http_url, 1)
 ```
 
 Returns:

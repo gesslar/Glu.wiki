@@ -1,9 +1,9 @@
-# number
+  # number
 
-## glu.number.round
+## glu.number:round
 
 ```lua
-glu.number.round(num, digits)
+glu.number:round(num, digits)
 ```
 
 Parameters:
@@ -20,7 +20,7 @@ Rounds a number to a specified number of decimal places.
 Example:
 
 ```lua
-glu.number.round(3.14159, 2)
+glu.number:round(3.14159, 2)
 ```
 
 Returns:
@@ -32,7 +32,7 @@ Returns:
 Example:
 
 ```lua
-glu.number.round(3.14159)
+glu.number:round(3.14159)
 ```
 
 Returns:

@@ -1,9 +1,9 @@
 # table
 
-## glu.table.map
+## glu.table:map
 
 ```lua
-glu.table.map(t, fn, ...)
+glu.table:map(t, fn, ...)
 ```
 
 Parameters:
@@ -21,7 +21,7 @@ Applies a function to each element of a table and returns a new table with the r
 Example:
 
 ```lua
-glu.table.map({1, 2, 3}, function(k, v) return v * 2 end)
+glu.table:map({1, 2, 3}, function(k, v) return v * 2 end)
 ```
 
 Returns:
@@ -30,10 +30,10 @@ Returns:
 {2, 4, 6}
 ```
 
-## glu.table.values
+## glu.table:values
 
 ```lua
-glu.table.values(t)
+glu.table:values(t)
 ```
 
 Parameters:
@@ -49,7 +49,7 @@ Returns a new table containing only the values from the given table.
 Example:
 
 ```lua
-glu.table.values({a = 1, b = 2, c = 3})
+glu.table:values({a = 1, b = 2, c = 3})
 ```
 
 Returns:
@@ -58,10 +58,10 @@ Returns:
 {1, 2, 3}
 ```
 
-## glu.table.uniform_type
+## glu.table:uniform_type
 
 ```lua
-glu.table.uniform_type(t, typ)
+glu.table:uniform_type(t, typ)
 ```
 
 Parameters:
@@ -71,4 +71,4 @@ Parameters:
 
 Returns:
 
-- `
+- `true` if all elements in the table are of the specified type, otherwise `false`.

@@ -1,9 +1,9 @@
 # colour
 
-## glu.colour.complementary
+## glu.colour:complementary
 
 ```lua
-glu.colour.complementary(rgb)
+glu.colour:complementary(rgb)
 ```
 
 Parameters:
@@ -19,7 +19,7 @@ Returns the complementary colour of an RGB colour.
 Example:
 
 ```lua
-glu.colour.complementary({255, 0, 0})
+glu.colour:complementary({255, 0, 0})
 ```
 
 Returns:
@@ -28,10 +28,10 @@ Returns:
 {0, 255, 255}
 ```
 
-## glu.colour.darken
+## glu.colour:darken
 
 ```lua
-glu.colour.darken(rgb, amount)
+glu.colour:darken(rgb, amount)
 ```
 
 Parameters:
@@ -48,7 +48,7 @@ Darkens an RGB colour by a given amount.
 Example:
 
 ```lua
-glu.colour.darken({255, 255, 255}, 50)
+glu.colour:darken({255, 255, 255}, 50)
 ```
 
 Returns:
@@ -57,10 +57,10 @@ Returns:
 {255, 204, 204}
 ```
 
-## glu.colour.interpolate
+## glu.colour:interpolate
 
 ```lua
-glu.colour.interpolate(rgb1, rgb2, step)
+glu.colour:interpolate(rgb1, rgb2, step)
 ```
 
 Parameters:
@@ -83,7 +83,7 @@ the second colour.
 Example:
 
 ```lua
-glu.colour.interpolate({255, 0, 0}, {0, 0, 255}, 50)
+glu.colour:interpolate({255, 0, 0}, {0, 0, 255}, 50)
 ```
 
 Returns:
@@ -92,10 +92,10 @@ Returns:
 {127, 0, 127}
 ```
 
-## glu.colour.is_light
+## glu.colour:is_light
 
 ```lua
-glu.colour.is_light(rgb)
+glu.colour:is_light(rgb)
 ```
 
 Parameters:
@@ -111,7 +111,7 @@ Determines if a colour is a light colour.
 Example:
 
 ```lua
-glu.colour.is_light({255, 255, 255})
+glu.colour:is_light({255, 255, 255})
 ```
 
 Returns:
@@ -120,10 +120,10 @@ Returns:
 true
 ```
 
-## glu.colour.lighten
+## glu.colour:lighten
 
 ```lua
-glu.colour.lighten(rgb, amount)
+glu.colour:lighten(rgb, amount)
 ```
 
 Parameters:
@@ -140,7 +140,7 @@ Lightens an RGB colour by a given amount.
 Example:
 
 ```lua
-glu.colour.lighten({255, 0, 0}, 50)
+glu.colour:lighten({255, 0, 0}, 50)
 ```
 
 Returns:
@@ -149,10 +149,10 @@ Returns:
 {255, 50, 50}
 ```
 
-## glu.colour.lighten_or_darken
+## glu.colour:lighten_or_darken
 
 ```lua
-glu.colour.lighten_or_darken(rgb_colour, rgb_compare, amount)
+glu.colour:lighten_or_darken(rgb_colour, rgb_compare, amount)
 ```
 
 Parameters:
@@ -171,7 +171,7 @@ another colour.
 Example:
 
 ```lua
-glu.colour.lighten_or_darken({255, 0, 0}, {0, 0, 255}, 50)
+glu.colour:lighten_or_darken({255, 0, 0}, {0, 0, 255}, 50)
 ```
 
 Returns:
@@ -180,10 +180,10 @@ Returns:
 {255, 50, 50}
 ```
 
-## glu.colour.grayscale
+## glu.colour:grayscale
 
 ```lua
-glu.colour.grayscale(rgb)
+glu.colour:grayscale(rgb)
 ```
 
 Parameters:
@@ -199,7 +199,7 @@ Converts an RGB colour to its grayscale equivalent.
 Example:
 
 ```lua
-glu.colour.grayscale({255, 255, 255})
+glu.colour:grayscale({255, 255, 255})
 ```
 
 Returns:
@@ -208,10 +208,10 @@ Returns:
 {255, 255, 255}
 ```
 
-## glu.colour.adjust_saturation
+## glu.colour:adjust_saturation
 
 ```lua
-glu.colour.adjust_saturation(rgb, factor)
+glu.colour:adjust_saturation(rgb, factor)
 ```
 
 Parameters:
@@ -228,7 +228,7 @@ Adjusts the saturation of an RGB colour by a given factor.
 Example:
 
 ```lua
-glu.colour.adjust_saturation({255, 255, 255}, 0.5)
+glu.colour:adjust_saturation({255, 255, 255}, 0.5)
 ```
 
 Returns:
@@ -237,10 +237,10 @@ Returns:
 {255, 255, 255}
 ```
 
-## glu.colour.random
+## glu.colour:random
 
 ```lua
-glu.colour.random()
+glu.colour:random()
 ```
 
 Returns:
@@ -252,7 +252,7 @@ Generates a random RGB colour.
 Example:
 
 ```lua
-glu.colour.random()
+glu.colour:random()
 ```
 
 Returns:
@@ -261,10 +261,10 @@ Returns:
 {255, 255, 255}
 ```
 
-## glu.colour.random_shade
+## glu.colour:random_shade
 
 ```lua
-glu.colour.random_shade(rgb, range)
+glu.colour:random_shade(rgb, range)
 ```
 
 Parameters:
@@ -281,7 +281,7 @@ Generates a random shade of a given colour within a range.
 Example:
 
 ```lua
-glu.colour.random_shade({255, 255, 255}, 50)
+glu.colour:random_shade({255, 255, 255}, 50)
 ```
 
 Returns:
@@ -290,10 +290,10 @@ Returns:
 {255, 255, 255}
 ```
 
-## glu.colour.generate_triad
+## glu.colour:generate_triad
 
 ```lua
-glu.colour.generate_triad(rgb)
+glu.colour:generate_triad(rgb)
 ```
 
 Parameters:
@@ -309,7 +309,7 @@ Generates the triad colours of a given colour.
 Example:
 
 ```lua
-glu.colour.generate_triad({46,36,232})
+glu.colour:generate_triad({46,36,232})
 ```
 
 Returns:

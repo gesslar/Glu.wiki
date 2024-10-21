@@ -3,7 +3,7 @@
 ## glu.date.shms
 
 ```lua
-glu.date.shms(seconds, as_string)
+glu.date:shms(seconds, as_string)
 ```
 
 Parameters:
@@ -21,7 +21,7 @@ Converts the number of seconds to a human-readable string of hours, minutes, and
 Example:
 
 ```lua
-glu.date.shms(350, true)
+glu.date:shms(350, true)
 ```
 
 Returns:
@@ -33,7 +33,7 @@ Returns:
 Example:
 
 ```lua
-glu.date.shms(350)
+glu.date:shms(350)
 ```
 
 Returns:

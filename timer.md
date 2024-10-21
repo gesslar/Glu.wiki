@@ -1,9 +1,9 @@
 # timer
 
-## glu.timer.multi
+## glu.timer:multi
 
 ```lua
-glu.timer.multi(name, def, delay)
+glu.timer:multi(name, def, delay)
 ```
 
 Parameters:
@@ -23,7 +23,7 @@ Example:
 ```lua
 -- This will print the greetings with a delay of 1 second between each greeting
 -- message.
-glu.timer.multi("Greetings", {
+glu.timer:multi("Greetings", {
   { func = function() echo("hi\n") end },
   { func = function() echo("there\n") end },
   { func = function() echo("you\n") end },
@@ -33,7 +33,7 @@ glu.timer.multi("Greetings", {
 
 -- This will print the greetings with an increasing delay with every greeting
 -- message.
-glu.timer.multi("Greetings 2", {
+glu.timer:multi("Greetings 2", {
   { delay = 1, func = function() echo("hi\n") end },
   { delay = 2, func = function() echo("there\n") end },
   { delay = 3, func = function() echo("you\n") end },
@@ -49,10 +49,10 @@ Returns:
 true
 ```
 
-## glu.timer.kill_multi
+## glu.timer:kill_multi
 
 ```lua
-glu.timer.kill_multi(name)
+glu.timer:kill_multi(name)
 ```
 
 Parameters:
@@ -68,8 +68,8 @@ Kills a multi timer.
 Example:
 
 ```lua
-glu.timer.kill_multi("Greetings")
-glu.timer.kill_multi("Greetings 2")
+glu.timer:kill_multi("Greetings")
+glu.timer:kill_multi("Greetings 2")
 ```
 
 Returns:
