@@ -1,9 +1,9 @@
 # fd
 
-## glu.fs:dir_file
+## glu.fd:dir_file
 
 ```lua
-glu.fs:dir_file(path, dir_required)
+glu.fd:dir_file(path, dir_required)
 ```
 
 Parameters:
@@ -20,7 +20,7 @@ Splits a path into a directory and file.
 Example:
 
 ```lua
-local dir, file = glu.fs:dir_file("/path/to/file.txt")
+local dir, file = glu.fd:dir_file("/path/to/file.txt")
 ```
 
 Returns:
@@ -29,10 +29,10 @@ Returns:
 "/path/to", "file.txt"
 ```
 
-## glu.fs:file_exists
+## glu.fd:file_exists
 
 ```lua
-glu.fs:file_exists(path)
+glu.fd:file_exists(path)
 ```
 
 Parameters:
@@ -48,7 +48,7 @@ Checks if a file exists.
 Example:
 
 ```lua
-local exists = glu.fs:file_exists("/path/to/file.txt")
+local exists = glu.fd:file_exists("/path/to/file.txt")
 ```
 
 Returns:
@@ -57,10 +57,10 @@ Returns:
 true
 ```
 
-## glu.fs:dir_exists
+## glu.fd:dir_exists
 
 ```lua
-glu.fs:dir_exists(path)
+glu.fd:dir_exists(path)
 ```
 
 Parameters:
@@ -76,7 +76,7 @@ Checks if a directory exists.
 Example:
 
 ```lua
-local exists = glu.fs:dir_exists("/path/to/directory")
+local exists = glu.fd:dir_exists("/path/to/directory")
 ```
 
 Returns:
@@ -85,10 +85,10 @@ Returns:
 true
 ```
 
-## glu.fs:read_file
+## glu.fd:read_file
 
 ```lua
-glu.fs:read_file(path, binary)
+glu.fd:read_file(path, binary)
 ```
 
 Parameters:
@@ -105,7 +105,7 @@ Reads a file.
 Example:
 
 ```lua
-local data = glu.fs:read_file("/path/to/file.txt")
+local data = glu.fd:read_file("/path/to/file.txt")
 ```
 
 Returns:
@@ -114,10 +114,10 @@ Returns:
 "File contents"
 ```
 
-## glu.fs:write_file
+## glu.fd:write_file
 
 ```lua
-glu.fs:write_file(path, data, overwrite, binary)
+glu.fd:write_file(path, data, overwrite, binary)
 ```
 
 Parameters:
@@ -136,7 +136,7 @@ Writes to a file.
 Example:
 
 ```lua
-local path, attributes = glu.fs:write_file("/path/to/file.txt", "New content", true)
+local path, attributes = glu.fd:write_file("/path/to/file.txt", "New content", true)
 ```
 
 Returns:
@@ -145,10 +145,10 @@ Returns:
 "/path/to/file.txt", { ... }
 ```
 
-## glu.fs:fix_path
+## glu.fd:fix_path
 
 ```lua
-glu.fs:fix_path(path)
+glu.fd:fix_path(path)
 ```
 
 Parameters:
@@ -164,7 +164,7 @@ Fixes the path by replacing backslashes with forward slashes.
 Example:
 
 ```lua
-local fixedPath = glu.fs:fix_path("C:\\path\\to\\file.txt")
+local fixedPath = glu.fd:fix_path("C:\\path\\to\\file.txt")
 ```
 
 Returns:
