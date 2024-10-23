@@ -106,7 +106,7 @@ Returns:
 nil
 ```
 
-## glu.valid.regex
+## glu.valid:regex
 
 ```lua
 glu.valid:regex(value, pattern, argument_index, nil_allowed)
@@ -125,6 +125,85 @@ Example:
 
 ```lua
 glu.valid:regex("http://example.com", glu.regex.http_url, 1)
+```
+
+Returns:
+
+```lua
+nil
+```
+
+## glu.valid:indexed_table
+
+```lua
+glu.valid:indexed_table(value, argument_index, nil_allowed)
+```
+
+Parameters:
+
+- `value`: The value to validate. (Required)
+- `argument_index`: The index of the argument. (Required)
+- `nil_allowed`: Whether nil is allowed (default false). (Optional)
+
+Validates that the value is an indexed table.
+
+Example:
+
+```lua
+glu.valid:indexed_table({1, 2, 3}, 1)
+```
+
+Returns:
+
+```lua
+nil
+```
+
+## glu.valid:associative_table
+
+```lua
+glu.valid:associative_table(value, argument_index, nil_allowed)
+```
+
+Parameters:
+
+- `value`: The value to validate. (Required)
+- `argument_index`: The index of the argument. (Required)
+- `nil_allowed`: Whether nil is allowed (default false). (Optional)
+
+Validates that the value is an associative table.
+
+Example:
+
+```lua
+glu.valid:associative_table({a = 1, b = 2}, 1)
+```
+
+Returns:
+
+```lua
+nil
+```
+
+## glu.valid:test
+
+```lua
+glu.valid:test(statement, value, argument_index, nil_allowed)
+```
+
+Parameters:
+
+- `statement`: The condition to test. (Required)
+- `value`: The value to validate. (Required)
+- `argument_index`: The index of the argument. (Required)
+- `nil_allowed`: Whether nil is allowed (default false). (Optional)
+
+Tests a condition and raises an error if the condition is false.
+
+Example:
+
+```lua
+glu.valid:test(true, "Some value", 1)
 ```
 
 Returns:
