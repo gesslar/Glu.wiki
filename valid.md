@@ -97,7 +97,7 @@ Validates that all elements in the table are of the same type.
 Example:
 
 ```lua
-glu.valid:uniform_type(123, "number", 1)
+glu.valid:uniform_type({1, 2, 3}, "number", 1)
 ```
 
 Returns:
@@ -204,6 +204,56 @@ Example:
 
 ```lua
 glu.valid:test(true, "Some value", 1)
+```
+
+Returns:
+
+```lua
+nil
+```
+
+## glu.valid:same
+
+```lua
+glu.valid:same(one, two)
+```
+
+Parameters:
+
+- `one`: The first value to validate. (Required)
+- `two`: The second value to validate. (Required)
+
+Validates that the two values are identical.
+
+Example:
+
+```lua
+glu.valid:same(1, 1)
+```
+
+Returns:
+
+```lua
+nil
+```
+
+## glu.valid:same_type
+
+```lua
+glu.valid:same_type(one, two)
+```
+
+Parameters:
+
+- `one`: The first value to validate. (Required)
+- `two`: The second value to validate. (Required)
+
+Validates that the two values are of the same type.
+
+Example:
+
+```lua
+glu.valid:same_type("test", "test")
 ```
 
 Returns:
