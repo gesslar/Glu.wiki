@@ -1,174 +1,91 @@
 # fd
 
-## glu.fd:dir_file
-
-```lua
-glu.fd:dir_file(path, dir_required)
-```
-
-Parameters:
-
-- `path`: The path to split. (Required)
-- `dir_required`: Whether the directory is required (default false). (Optional)
-
-Returns:
-
-- `string|nil, string|nil`: A table with the directory and file, or nil if the path is invalid.
-
-Splits a path into a directory and file.
-
-Example:
-
-```lua
-local dir, file = glu.fd:dir_file("/path/to/file.txt")
-```
-
-Returns:
-
-```lua
-"/path/to", "file.txt"
-```
-
-## glu.fd:file_exists
-
-```lua
-glu.fd:file_exists(path)
-```
-
-Parameters:
-
-- `path`: The path to check. (Required)
-
-Returns:
-
-- `boolean`: Whether the file exists.
-
-Checks if a file exists.
-
-Example:
-
-```lua
-local exists = glu.fd:file_exists("/path/to/file.txt")
-```
-
-Returns:
-
-```lua
-true
-```
-
-## glu.fd:dir_exists
-
-```lua
-glu.fd:dir_exists(path)
-```
-
-Parameters:
-
-- `path`: The path to check. (Required)
-
-Returns:
-
-- `boolean`: Whether the directory exists.
+## fd:dir_exists
 
 Checks if a directory exists.
 
-Example:
-
 ```lua
-local exists = glu.fd:dir_exists("/path/to/directory")
+fd:dir_exists(path)
 ```
 
-Returns:
+**Parameters**
+
+- `path` (`string`) - The path to check.
+
+
+**Returns**
+
+`boolean` - Whether the directory exists.
+
+## fd:dir_file
+
+Splits a path into a directory and file.
 
 ```lua
-true
+fd:dir_file(path)
 ```
 
-## glu.fd:read_file
+**Parameters**
+
+- `path` (`string`) - The path to split.
+
+
+**Returns**
+
+`string|nil,string|nil` - A table with the directory and file, or nil if the path is invalid.
+
+## fd:file_exists
+
+Checks if a file exists.
 
 ```lua
-glu.fd:read_file(path, binary)
+fd:file_exists(path)
 ```
 
-Parameters:
+**Parameters**
 
-- `path`: The path to the file. (Required)
-- `binary`: Whether the file is binary (default false). (Optional)
+- `path` (`string`) - The path to check.
 
-Returns:
 
-- `... any`: The contents of the file.
+**Returns**
+
+`boolean` - Whether the file exists.
+
+## fd:read_file
 
 Reads a file.
 
-Example:
-
 ```lua
-local data = glu.fd:read_file("/path/to/file.txt")
+fd:read_file(path, binary)
 ```
 
-Returns:
+**Parameters**
 
-```lua
-"File contents"
-```
+- `path` (`string`) - The path to the file.
 
-## glu.fd:write_file
+- `binary` (`boolean`) - Whether the file is binary (default false).
 
-```lua
-glu.fd:write_file(path, data, overwrite, binary)
-```
 
-Parameters:
+**Returns**
 
-- `path`: The path to the file. (Required)
-- `data`: The data to write to the file. (Required)
-- `overwrite`: Whether to overwrite the file (default false). (Optional)
-- `binary`: Whether the file is binary (default false). (Optional)
+`...` - any - The contents of the file.
 
-Returns:
-
-- `string, table`: The path and attributes of the file.
+## fd:write_file
 
 Writes to a file.
 
-Example:
-
 ```lua
-local path, attributes = glu.fd:write_file("/path/to/file.txt", "New content", true)
+fd:write_file(path, data, overwrite, binary)
 ```
 
-Returns:
+**Parameters**
 
-```lua
-"/path/to/file.txt", { ... }
-```
+- `path` (`string`) - The path to the file.
 
-## glu.fd:fix_path
+- `data` (`string`) - The data to write to the file.
 
-```lua
-glu.fd:fix_path(path)
-```
+- `overwrite` (`boolean`) - Whether to overwrite the file (default false).
 
-Parameters:
+- `binary` (`boolean`) - Whether the file is binary (default false).
 
-- `path`: The path to fix. (Required)
 
-Returns:
-
-- `string`: The fixed path.
-
-Fixes the path by replacing backslashes with forward slashes.
-
-Example:
-
-```lua
-local fixedPath = glu.fd:fix_path("C:\\path\\to\\file.txt")
-```
-
-Returns:
-
-```lua
-"C:/path/to/file.txt"
-```

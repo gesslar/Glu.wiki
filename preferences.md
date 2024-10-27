@@ -1,61 +1,48 @@
 # preferences
 
-## glu.preferences:load_prefs
-
-```lua
-glu.preferences:load_prefs(pkg, file, defaults)
-```
-
-Parameters:
-
-- `pkg`: The package name. (Optional. Default is nil.)
-- `file`: The file name. (Required)
-- `defaults`: The default values. (Required)
-
-Returns:
-
-- The loaded preferences.
+## preferences:load_prefs
 
 Loads preferences from a file. If a package name is provided, it will be
 used to construct the path. Otherwise, the file will be loaded from the
 profile directory.
 
-Example:
-
 ```lua
-glu.preferences:load_prefs("my_package", "my_file.lua", {a = 1, b = 2})
+preferences:load_prefs(pkg, file, defaults)
 ```
 
-Returns:
+**Parameters**
 
-```lua
-{a = 1, b = 2}
-```
+- `pkg` (`string|nil`) - The package name. (Optional. Default is nil.)
 
-## glu.preferences:save_prefs
+- `file` (`string`) - The file name.
 
-```lua
-glu.preferences:save_prefs(pkg, file, prefs)
-```
+- `defaults` (`table`) - The default values.
 
-Parameters:
 
-- `pkg`: The package name. (Optional. Default is nil.)
-- `file`: The file name. (Required)
-- `prefs`: The preferences to save. (Required)
+**Returns**
+
+`table` - The loaded preferences.
+
+## preferences:save_prefs
 
 Saves preferences to a file. If a package name is provided, it will be
 used to construct the path. Otherwise, the file will be saved to the
 profile directory.
 
-Example:
-
 ```lua
-glu.preferences:save_prefs("my_package", "my_file.lua", {a = 1, b = 2})
+preferences:save_prefs(pkg, file, prefs)
 ```
 
-Returns:
+**Parameters**
 
-```lua
-nil
-```
+- `pkg` (`string|nil`) - The package name. (Optional. Default is nil.)
+
+- `file` (`string`) - The file name.
+
+- `prefs` (`table`) - The preferences to save.
+
+
+**Returns**
+
+`nil` - 
+

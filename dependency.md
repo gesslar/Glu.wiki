@@ -1,54 +1,38 @@
 # dependency
 
-## glu.dependency:load_dependency
+## dependency:load_dependencies
+
+Loads dependencies.
 
 ```lua
-glu.dependency:load_dependency(pkg, dependency)
+dependency:load_dependencies(pkg, dependencies, cb)
 ```
 
-Parameters:
+**Parameters**
 
-- `pkg`: The name of the package that is installing the dependency. (Required)
-- `dependency`: The dependency. (Required)
+- `pkg` (`string`) - The package name.
 
-Loads a dependency. Given a table with a `name` and `url` key, it will check
-if the dependency is installed. If not, it will install the dependency.
+- `dependencies` (`table`) - The dependencies.
 
-Example:
+- `cb` (`function`) - The callback function.
+
+
+## dependency:load_dependency
+
+Loads a dependency.
 
 ```lua
-glu.dependency:load_dependency("my_package", {
-  name = "My Dependency",
-  url = "https://example.com/my_dependency.mpackage",
-})
+dependency:load_dependency(dependency, cb)
 ```
 
-## glu.dependency:load_dependencies
+**Parameters**
 
-```lua
-glu.dependency:load_dependencies(pkg, dependencies)
-```
+- `dependency` (`table`) - The dependency.
 
-Parameters:
+- `cb` (`function`) - The callback function.
 
-- `pkg`: The name of the package that is installing the dependencies. (Required)
-- `dependencies`: The dependencies. (Required)
 
-Loads dependencies. Given a table that is an array of tables, each with a `name`
-and `url` key, it will check if each dependency is installed. If not, it will
-install it.
+**Returns**
 
-Example:
+`nil` - 
 
-```lua
-glu.dependency:load_dependencies("My Package 1  ", {
-  {
-    name = "My Dependency 1",
-    url = "https://example.com/my_dependency_1.mpackage",
-  },
-  {
-    name = "My Dependency 2",
-    url = "https://example.com/my_dependency_2.mpackage",
-  },
-})
-```

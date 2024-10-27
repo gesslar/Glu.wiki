@@ -1,285 +1,201 @@
 # table
 
-## glu.table:map
+## table:allocate
+
+Allocates a new table based on the source and spec.
 
 ```lua
-glu.table:map(t, fn, ...)
+table:allocate(source, spec)
 ```
 
-Parameters:
+**Parameters**
 
-- `t`: The table to map over. (Required)
-- `fn`: The function to apply to each element of the table. (Required)
-- `...`: Additional arguments to pass to the function. (Optional)
+- `source` (`table`) - The source table to allocate from.
 
-Returns:
+- `spec` (`any`) - The spec to allocate the new table with.
 
-- A new table with the function applied to each element.
 
-Applies a function to each element of a table and returns a new table with the results.
+**Returns**
 
-Example:
+`table` - A new table allocated from the source and spec.
+
+## table:distinct
+
+Takes a table and returns a new table with the distinct elements of the original table.
 
 ```lua
-glu.table:map({1, 2, 3}, function(k, v) return v * 2 end)
+table:distinct(t)
 ```
 
-Returns:
+**Parameters**
+
+- `t` (`table`) - The table to get the distinct elements from.
+
+
+**Returns**
+
+`table` - A new table with the distinct elements of the original table.
+
+## table:is_associative
+
+Checks if a table is associative (has non-integer keys).
 
 ```lua
-{2, 4, 6}
+table:is_associative(t)
 ```
 
-## glu.table:values
+**Parameters**
+
+- `t` (`table`) - The table to check.
+
+
+**Returns**
+
+`boolean` - True if the table is associative, false otherwise.
+
+## table:is_indexed
+
+Checks if a table is indexed (like an array).
 
 ```lua
-glu.table:values(t)
+table:is_indexed(t)
 ```
 
-Parameters:
+**Parameters**
 
-- `t`: The table to get the values from. (Required)
+- `t` (`table`) - The table to check.
 
-Returns:
 
-- A new table with the values of the original table.
+**Returns**
 
-Returns a new table containing only the values from the given table.
+`boolean` - True if the table is indexed, false otherwise.
 
-Example:
+## table:map
+
+Takes a table and a function and returns a new table with the function
+applied to each element of the original table.
+@param ... any - Additional arguments to pass to the function.
 
 ```lua
-glu.table:values({a = 1, b = 2, c = 3})
+table:map(t, fn)
 ```
 
-Returns:
+**Parameters**
+
+- `t` (`table`) - The table to map over.
+
+- `fn` (`function`) - The function to apply to each element of the table.
+
+
+**Returns**
+
+`table` - A new table with the function applied to each element.
+
+## table:pop
+
+Removes and returns the last element of a table.
 
 ```lua
-{1, 2, 3}
+table:pop(t)
 ```
 
-## glu.table:uniform_type
+**Parameters**
+
+- `t` (`table`) - The table to pop the last element from.
+
+
+**Returns**
+
+`any` - The last element of the table.
+
+## table:push
+
+Adds an element to the end of a table and returns the new length of the table.
 
 ```lua
-glu.table:uniform_type(t, typ)
+table:push(t, v)
 ```
 
-Parameters:
+**Parameters**
 
-- `t`: The table to check. (Required)
-- `typ`: The type to check for. (Required)
+- `t` (`table`) - The table to push the element to.
 
-Returns:
+- `v` (`any`) - The element to push to the table.
 
-- `true` if all elements in the table are of the specified type, otherwise `false`.
 
-## glu.table:distinct
+**Returns**
+
+`number` - The new length of the table.
+
+## table:shift
+
+Removes and returns the first element of a table.
 
 ```lua
-glu.table:distinct(t)
+table:shift(t)
 ```
 
-Parameters:
+**Parameters**
 
-- `t`: The table to get the distinct elements from. (Required)
+- `t` (`table`) - The table to shift the first element from.
 
-Returns:
 
-- A new table with the distinct elements of the original table.
+**Returns**
 
-Example:
+`any` - The first element of the table.
+
+## table:uniform_type
+
+Checks if all elements in the table are of the same type.
 
 ```lua
-glu.table:distinct({1, 2, 2, 3, 4, 4})
+table:uniform_type(t, typ)
 ```
 
-Returns:
+**Parameters**
+
+- `t` (`table`) - The table to check.
+
+- `typ` (`string`) - The type to check for.
+
+
+**Returns**
+
+`boolean` - True if all elements are of the same type, false otherwise.
+
+## table:unshift
+
+Adds an element to the beginning of a table and returns the new length of the table.
 
 ```lua
-{1, 2, 3, 4}
+table:unshift(t, v)
 ```
 
-## glu.table:pop
+**Parameters**
+
+- `t` (`table`) - The table to unshift the element to.
+
+- `v` (`any`) - The element to unshift to the table.
+
+
+**Returns**
+
+`number` - The new length of the table.
+
+## table:values
+
+Takes a table and returns a new table with the values of the original table.
 
 ```lua
-glu.table:pop(t)
+table:values(t)
 ```
 
-Parameters:
+**Parameters**
 
-- `t`: The table to pop the last element from. (Required)
+- `t` (`table`) - The table to get the values from.
 
-Returns:
 
-- The last element of the table.
+**Returns**
 
-Example:
+`table` - A new table with the values of the original table.
 
-```lua
-local lastElement = glu.table:pop({1, 2, 3})
-```
-
-Returns:
-
-```lua
-3
-```
-
-## glu.table:push
-
-```lua
-glu.table:push(t, v)
-```
-
-Parameters:
-
-- `t`: The table to push the element to. (Required)
-- `v`: The element to push to the table. (Required)
-
-Returns:
-
-- The new length of the table.
-
-Example:
-
-```lua
-local newLength = glu.table:push({1, 2}, 3)
-```
-
-Returns:
-
-```lua
-3
-```
-
-## glu.table:unshift
-
-```lua
-glu.table:unshift(t, v)
-```
-
-Parameters:
-
-- `t`: The table to unshift the element to. (Required)
-- `v`: The element to unshift to the table. (Required)
-
-Returns:
-
-- The new length of the table.
-
-Example:
-
-```lua
-local newLength = glu.table:unshift({2, 3}, 1)
-```
-
-Returns:
-
-```lua
-3
-```
-
-## glu.table:shift
-
-```lua
-glu.table:shift(t)
-```
-
-Parameters:
-
-- `t`: The table to shift the first element from. (Required)
-
-Returns:
-
-- The first element of the table.
-
-Example:
-
-```lua
-local firstElement = glu.table:shift({1, 2, 3})
-```
-
-Returns:
-
-```lua
-1
-```
-
-## glu.table:allocate
-
-```lua
-glu.table:allocate(source, spec)
-```
-
-Parameters:
-
-- `source`: The source table to allocate from. (Required)
-- `spec`: The spec to allocate the new table with. (Required)
-
-Returns:
-
-- A new table allocated from the source and spec.
-
-Example:
-
-```lua
-local allocatedTable = glu.table:allocate({1, 2, 3}, {4, 5, 6})
-```
-
-Returns:
-
-```lua
-{1 = 4, 2 = 5, 3 = 6}
-```
-
-## glu.table:is_indexed
-
-```lua
-glu.table:is_indexed(t)
-```
-
-Parameters:
-
-- `t`: The table to check. (Required)
-
-Returns:
-
-- `true` if the table is indexed, `false` otherwise.
-
-Example:
-
-```lua
-local isIndexed = glu.table:is_indexed({1, 2, 3})
-```
-
-Returns:
-
-```lua
-true
-```
-
-## glu.table:is_associative
-
-```lua
-glu.table:is_associative(t)
-```
-
-Parameters:
-
-- `t`: The table to check. (Required)
-
-Returns:
-
-- `true` if the table is associative, `false` otherwise.
-
-Example:
-
-```lua
-local isAssociative = glu.table:is_associative({a = 1, b = 2})
-```
-
-Returns:
-
-```lua
-true
-```

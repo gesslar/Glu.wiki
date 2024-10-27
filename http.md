@@ -1,151 +1,122 @@
 # http
 
-## glu.http:download
+## http:delete
+
+Makes a DELETE request to the given URL.
+@type function
 
 ```lua
-glu.http:download(options, cb)
+http:delete(options, cb)
 ```
 
-Parameters:
+**Parameters**
 
-- `options`: A table containing options for the download. (Required)
-- `cb`: A callback function to handle the response. (Required)
+- `options` (`table`) - The options for the request.
 
-Downloads a resource using the specified options.
+- `cb` (`function`) - The callback function.
 
-Example:
+
+**Returns**
+
+`http_request` - The HTTP request object.
+
+## http:download
+
+Downloads a file from the given URL and saves it to the specified path.
+@type function
 
 ```lua
-glu.http:download({ url = "http://example.com/file.txt", saveTo = "/path/to/save.txt" }, function(response)
-  print(response.data)
-end)
+http:download(options, cb)
 ```
 
-Returns:
+**Parameters**
 
-- A new HTTP request object.
+- `options` (`table`) - The options for the request.
 
-## glu.http:get
+- `cb` (`function`) - The callback function.
+
+
+**Returns**
+
+`http_request` - The HTTP request object.
+
+## http:get
+
+Makes a GET request to the given URL.
+@type function
 
 ```lua
-glu.http:get(options, cb)
+http:get(options, cb)
 ```
 
-Parameters:
+**Parameters**
 
-- `options`: A table containing options for the GET request. (Required)
-- `cb`: A callback function to handle the response. (Required)
+- `options` (`table`) - The options for the request.
 
-Sends a GET request to the specified URL.
+- `cb` (`function`) - The callback function.
 
-Example:
+
+**Returns**
+
+`http_request` - The HTTP request object.
+
+## http:post
+
+Makes a POST request to the given URL.
+@type function
 
 ```lua
-glu.http:get({ url = "http://example.com" }, function(response)
-  print(response.data)
-end)
+http:post(options, cb)
 ```
 
-Returns:
+**Parameters**
 
-- A new HTTP request object.
+- `options` (`table`) - The options for the request.
 
-## glu.http:post
+- `cb` (`function`) - The callback function.
+
+
+**Returns**
+
+`http_request` - The HTTP request object.
+
+## http:put
+
+Makes a PUT request to the given URL.
+@type function
 
 ```lua
-glu.http:post(options, cb)
+http:put(options, cb)
 ```
 
-Parameters:
+**Parameters**
 
-- `options`: A table containing options for the POST request. (Required)
-- `cb`: A callback function to handle the response. (Required)
+- `options` (`table`) - The options for the request.
 
-Sends a POST request to the specified URL.
+- `cb` (`function`) - The callback function.
 
-Example:
+
+**Returns**
+
+`http_request` - The HTTP request object.
+
+## http:request
+
+Makes a request to the given URL.
+@type function
 
 ```lua
-glu.http:post({ url = "http://example.com", data = "Hello World" }, function(response)
-  print(response.data)
-end)
+http:request(options, cb)
 ```
 
-Returns:
+**Parameters**
 
-- A new HTTP request object.
+- `options` (`table`) - The options for the request.
 
-## glu.http:put
+- `cb` (`function`) - The callback function.
 
-```lua
-glu.http:put(options, cb)
-```
 
-Parameters:
+**Returns**
 
-- `options`: A table containing options for the PUT request. (Required)
-- `cb`: A callback function to handle the response. (Required)
+`http_request` - The HTTP request object.
 
-Sends a PUT request to the specified URL.
-
-Example:
-
-```lua
-glu.http:put({ url = "http://example.com", data = "Updated Data" }, function(response)
-  print(response.data)
-end)
-```
-
-Returns:
-
-- A new HTTP request object.
-
-## glu.http:delete
-
-```lua
-glu.http:delete(options, cb)
-```
-
-Parameters:
-
-- `options`: A table containing options for the DELETE request. (Required)
-- `cb`: A callback function to handle the response. (Required)
-
-Sends a DELETE request to the specified URL.
-
-Example:
-
-```lua
-glu.http:delete({ url = "http://example.com/resource" }, function(response)
-  print(response.data)
-end)
-```
-
-Returns:
-
-- A new HTTP request object.
-
-## glu.http:request
-
-```lua
-glu.http:request(options, cb)
-```
-
-Parameters:
-
-- `options`: A table containing options for the HTTP request. (Required)
-- `cb`: A callback function to handle the response. (Required)
-
-Sends an HTTP request based on the specified options.
-
-Example:
-
-```lua
-glu.http:request({ url = "http://example.com", method = "PATCH" }, function(response)
-  print(response.data)
-end)
-```
-
-Returns:
-
-- A new HTTP request object.

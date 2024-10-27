@@ -1,42 +1,21 @@
-  # number
+# number
 
-## glu.number:round
-
-```lua
-glu.number:round(num, digits)
-```
-
-Parameters:
-
-- `num`: The number to round. (Required)
-- `digits`: The number of digits to round to. (Optional, defaults to 0)
-
-Returns:
-
-- The rounded number.
+## number:round
 
 Rounds a number to a specified number of decimal places.
 
-Example:
-
 ```lua
-glu.number:round(3.14159, 2)
+number:round(num, digits)
 ```
 
-Returns:
+**Parameters**
 
-```lua
-3.14
-```
+- `num` (`number`) - The number to round.
 
-Example:
+- `digits` (`number`) - The number of digits to round to. (Optional. Default is 0.)
 
-```lua
-glu.number:round(3.14159)
-```
 
-Returns:
+**Returns**
 
-```lua
-3
-```
+`number` - The rounded number.
+

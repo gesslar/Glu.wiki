@@ -1,179 +1,87 @@
 # string
 
-## glu.string:split
-
-```lua
-glu.string:split(str, delimiter)
-```
-
-
-Parameters:
-
-- `str`: The string to split. (Required)
-- `delimiter`: The delimiter to split the string by. (Required)
-
-Returns:
-
-- A table of substrings.
-
-Splits a string into a table of substrings based on a delimiter.
-
-Example:
-
-```lua
-glu.string:split("hello,world", ",")
-```
-
-Returns:
-
-```lua
-{"hello", "world"}
-```
-
-
-## glu.string:capitalize
-
-```lua
-glu.string:capitalize(str)
-```
-
-Parameters:
-
-- `str`: The string to capitalize. (Required)
-
-Returns:
-
-- The capitalized string.
+## string:capitalize
 
 Capitalizes the first character of a string.
 
-Example:
-
 ```lua
-glu.string:capitalize("hello")
+string:capitalize(str)
 ```
 
+**Parameters**
 
-Returns:
-
-```lua
-"Hello"
-```
+- `str` (`string`) - The string to capitalize.
 
 
-## glu.string:trim
+**Returns**
 
-```lua
-glu.string:trim(str)
-```
+`string` - 
 
-Parameters:
-
-- `str`: The string to trim. (Required)
-
-Returns:
-
-- The trimmed string.
-
-Trims whitespace from the beginning and end of a string.
-
-Example:
-
-```lua
-glu.string:trim("  hello  ")
-```
-
-Returns:
-
-```lua
-"hello"
-```
-
-
-## glu.string.ltrim
-
-```lua
-glu.string:ltrim(str)
-```
-
-Parameters:
-
-- `str`: The string to left trim. (Required)
-
-Returns:
-
-- The left-trimmed string.
+## string:ltrim
 
 Trims whitespace from the left side of a string.
 
-Example:
-
 ```lua
-glu.string:ltrim("  hello  ")
+string:ltrim(str)
 ```
 
+**Parameters**
 
-Returns:
-
-```lua
-"hello  "
-```
+- `str` (`string`) - The string to trim.
 
 
-## glu.string.rtrim
+**Returns**
 
-```lua
-glu.string:rtrim(str)
-```
+`string` - 
 
-Parameters:
-
-- `str`: The string to right trim. (Required)
-
-Returns:
-
-- The right-trimmed string.
+## string:rtrim
 
 Trims whitespace from the right side of a string.
 
-Example:
-
 ```lua
-glu.string:rtrim("  hello  ")
+string:rtrim(str)
 ```
 
+**Parameters**
 
-Returns:
-
-```lua
-"  hello"
-```
+- `str` (`string`) - The string to trim.
 
 
-## glu.string.strip_linebreaks
+**Returns**
 
-```lua
-glu.string:strip_linebreaks(str)
-```
+`string` - 
 
-Parameters:
+## string.strip_linebreaks
 
-- `str`: The string to strip line breaks from. (Required)
-
-Returns:
-
-- The string with line breaks removed.
-
-Removes line breaks from a string.
-
-Example:
+Strips line breaks from a string.
 
 ```lua
-glu.string:strip_linebreaks("hello\nworld")
+string.strip_linebreaks(str)
 ```
 
-Returns:
+**Parameters**
+
+- `str` (`string`) - The string to strip line breaks from.
+
+
+**Returns**
+
+`string` - 
+
+## string:trim
+
+Trims whitespace from the beginning and end of a string.
 
 ```lua
-"helloworld"
+string:trim(str)
 ```
+
+**Parameters**
+
+- `str` (`string`) - The string to trim.
+
+
+**Returns**
+
+`string` - 
+

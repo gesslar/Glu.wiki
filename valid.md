@@ -1,263 +1,197 @@
 # valid
 
-## glu.valid:type
+## valid:associative_table
+
+Asserts that the value is an associative table. No return value, but an
+error is thrown if the assertion fails. No error is thrown if the value
+is nil and nil is allowed.
 
 ```lua
-glu.valid:type(value, expected_type, argument_index, nil_allowed)
+valid:associative_table(value, argument_index, nil_allowed)
 ```
 
-Parameters:
+**Parameters**
 
-- `value`: The value to validate. (Required)
-- `expected_type`: The expected type of the value. (Required)
-- `argument_index`: The index of the argument. (Required)
-- `nil_allowed`: Whether nil is allowed (default false). (Optional)
+- `value` (`any`) - The value to validate.
 
-Validates the type of a value.
+- `argument_index` (`number`) - The index of the argument.
 
-Example:
+- `nil_allowed` (`boolean`) - Whether nil is allowed (default false)
+
+
+## valid:indexed_table
+
+Asserts that the value is an indexed table. No return value, but an error
+is thrown if the assertion fails. No error is thrown if the value is nil
+and nil is allowed.
 
 ```lua
-glu.valid:type(123, "number", 1)
+valid:indexed_table(value, argument_index, nil_allowed)
 ```
 
-Returns:
+**Parameters**
+
+- `value` (`any`) - The value to validate.
+
+- `argument_index` (`number`) - The index of the argument.
+
+- `nil_allowed` (`boolean`) - Whether nil is allowed (default false)
+
+
+## valid:not_empty
+
+Asserts that the value is not empty. No return value, but an error is
+thrown if the assertion fails. No error is thrown if the value is nil
+and nil is allowed.
 
 ```lua
-nil
+valid:not_empty(value, argument_index, nil_allowed)
 ```
 
-## glu.valid:rgb_table
+**Parameters**
+
+- `value` (`any`) - The value to validate.
+
+- `argument_index` (`number`) - The index of the argument.
+
+- `nil_allowed` (`boolean`) - Whether nil is allowed (default false)
+
+
+## valid:regex
+
+Asserts that the value matches the pattern using the rex library (PCRE).
+No return value, but an error is thrown if the assertion fails. No error
+is thrown if the value is nil and nil is allowed.
 
 ```lua
-glu.valid:rgb_table(colour, argument_index, nil_allowed)
+valid:regex(value, pattern, argument_index, nil_allowed)
 ```
 
-Parameters:
+**Parameters**
 
-- `colour`: The RGB color table to validate. (Required)
-- `argument_index`: The index of the argument. (Required)
-- `nil_allowed`: Whether nil is allowed (default false). (Optional)
+- `value` (`any`) - The value to validate.
 
-Validates an RGB color table, ensuring it has three elements, and that each element is a number between 0 and 255.
+- `pattern` (`string`) - The pattern to match the value against.
 
-Example:
+- `argument_index` (`number`) - The index of the argument.
+
+- `nil_allowed` (`boolean`) - Whether nil is allowed (default false)
+
+
+## valid:rgb_table
+
+Asserts that the table is an RGB color table. No return value, but an
+error is thrown if the assertion fails. No error is thrown if the value
+is nil and nil is allowed.
 
 ```lua
-glu.valid:rgb_table({255, 0, 0}, 1)
+valid:rgb_table(colour, argument_index, nil_allowed)
 ```
 
-Returns:
+**Parameters**
+
+- `colour` (`table`) - The RGB color table to validate.
+
+- `argument_index` (`number`) - The index of the argument.
+
+- `nil_allowed` (`boolean`) - Whether nil is allowed (default false)
+
+
+## valid:same
+
+Asserts that the two values are identical. No return value, but an error
+is thrown if the assertion fails. No error is thrown if the value is nil
+and nil is allowed.
 
 ```lua
-nil
+valid:same(one, two)
 ```
 
-## glu.valid:not_empty
+**Parameters**
+
+- `one` (`any`) - The first value to validate.
+
+- `two` (`any`) - The second value to validate.
+
+
+## valid:same_type
+
+Asserts that the two values are of the same type. No return value, but an
+error is thrown if the assertion fails. No error is thrown if the value
+is nil and nil is allowed.
 
 ```lua
-glu.valid:not_empty(value, argument_index, nil_allowed)
+valid:same_type(one, two)
 ```
 
-Parameters:
+**Parameters**
 
-- `value`: The value to validate. (Required)
-- `argument_index`: The index of the argument. (Required)
-- `nil_allowed`: Whether nil is allowed (default false). (Optional)
+- `one` (`any`) - The first value to validate.
 
-Validates that the value is not empty.
+- `two` (`any`) - The second value to validate.
 
-Example:
+
+## valid:test
+
+Asserts that the statement is true. No return value, but an error is
+thrown if the assertion fails. No error is thrown if the value is nil
+and nil is allowed.
 
 ```lua
-glu.valid:not_empty("Hello", 1)
+valid:test(statement, value, argument_index, nil_allowed)
 ```
 
-Returns:
+**Parameters**
+
+- `statement` (`boolean`) - The statement to validate.
+
+- `value` (`any`) - The value to validate.
+
+- `argument_index` (`number`) - The index of the argument.
+
+- `nil_allowed` (`boolean`) - Whether nil is allowed (default false)
+
+
+## valid:type
+
+Asserts that the value is of the expected type. No return value, but an
+error is thrown if the assertion fails. No error is thrown if the value
+is nil and nil is allowed, or otherwise if the value is of the expected
+type.
 
 ```lua
-nil
+valid:type(value, expected_type, argument_index, nil_allowed)
 ```
 
-## glu.valid:uniform_type
+**Parameters**
+
+- `value` (`any`) - The value to validate.
+
+- `expected_type` (`string`) - The expected type of the value.
+
+- `argument_index` (`number`) - The index of the argument.
+
+- `nil_allowed` (`boolean`) - Whether nil is allowed (default false)
+
+
+## valid:uniform_type
+
+Asserts that all elements in the table are of the same type. No return
+value, but an error is thrown if the assertion fails. No error is thrown
+if the value is nil and nil is allowed.
 
 ```lua
-glu.valid:uniform_type(value, expected_type, argument_index, nil_allowed)
+valid:uniform_type(value, expected_type, argument_index, nil_allowed)
 ```
 
-Parameters:
+**Parameters**
 
-- `value`: The value to validate. (Required)
-- `expected_type`: The expected type of the value. (Required)
-- `argument_index`: The index of the argument. (Required)
-- `nil_allowed`: Whether nil is allowed (default false). (Optional)
+- `value` (`any`) - The value to validate.
 
-Validates that all elements in the table are of the same type.
+- `expected_type` (`string`) - The expected type of the value.
 
-Example:
+- `argument_index` (`number`) - The index of the argument.
 
-```lua
-glu.valid:uniform_type({1, 2, 3}, "number", 1)
-```
+- `nil_allowed` (`boolean`) - Whether nil is allowed (default false)
 
-Returns:
 
-```lua
-nil
-```
-
-## glu.valid:regex
-
-```lua
-glu.valid:regex(value, pattern, argument_index, nil_allowed)
-```
-
-Parameters:
-
-- `value`: The value to validate. (Required)
-- `pattern`: The pattern to validate against. (Required)
-- `argument_index`: The index of the argument. (Required)
-- `nil_allowed`: Whether nil is allowed (default false). (Optional)
-
-Validates that the value matches the pattern using the rex library (PCRE).
-
-Example:
-
-```lua
-glu.valid:regex("http://example.com", glu.regex.http_url, 1)
-```
-
-Returns:
-
-```lua
-nil
-```
-
-## glu.valid:indexed_table
-
-```lua
-glu.valid:indexed_table(value, argument_index, nil_allowed)
-```
-
-Parameters:
-
-- `value`: The value to validate. (Required)
-- `argument_index`: The index of the argument. (Required)
-- `nil_allowed`: Whether nil is allowed (default false). (Optional)
-
-Validates that the value is an indexed table.
-
-Example:
-
-```lua
-glu.valid:indexed_table({1, 2, 3}, 1)
-```
-
-Returns:
-
-```lua
-nil
-```
-
-## glu.valid:associative_table
-
-```lua
-glu.valid:associative_table(value, argument_index, nil_allowed)
-```
-
-Parameters:
-
-- `value`: The value to validate. (Required)
-- `argument_index`: The index of the argument. (Required)
-- `nil_allowed`: Whether nil is allowed (default false). (Optional)
-
-Validates that the value is an associative table.
-
-Example:
-
-```lua
-glu.valid:associative_table({a = 1, b = 2}, 1)
-```
-
-Returns:
-
-```lua
-nil
-```
-
-## glu.valid:test
-
-```lua
-glu.valid:test(statement, value, argument_index, nil_allowed)
-```
-
-Parameters:
-
-- `statement`: The condition to test. (Required)
-- `value`: The value to validate. (Required)
-- `argument_index`: The index of the argument. (Required)
-- `nil_allowed`: Whether nil is allowed (default false). (Optional)
-
-Tests a condition and raises an error if the condition is false.
-
-Example:
-
-```lua
-glu.valid:test(true, "Some value", 1)
-```
-
-Returns:
-
-```lua
-nil
-```
-
-## glu.valid:same
-
-```lua
-glu.valid:same(one, two)
-```
-
-Parameters:
-
-- `one`: The first value to validate. (Required)
-- `two`: The second value to validate. (Required)
-
-Validates that the two values are identical.
-
-Example:
-
-```lua
-glu.valid:same(1, 1)
-```
-
-Returns:
-
-```lua
-nil
-```
-
-## glu.valid:same_type
-
-```lua
-glu.valid:same_type(one, two)
-```
-
-Parameters:
-
-- `one`: The first value to validate. (Required)
-- `two`: The second value to validate. (Required)
-
-Validates that the two values are of the same type.
-
-Example:
-
-```lua
-glu.valid:same_type("test", "test")
-```
-
-Returns:
-
-```lua
-nil
-```

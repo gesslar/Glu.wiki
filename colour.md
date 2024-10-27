@@ -1,77 +1,95 @@
 # colour
 
-## glu.colour:complementary
+## colour:adjust_saturation
+
+Adjusts the saturation of a colour by a given factor.
 
 ```lua
-glu.colour:complementary(rgb)
+colour:adjust_saturation(rgb, factor)
 ```
 
-Parameters:
+**Parameters**
 
-- `rgb`: The RGB colour as a table with three elements: red, green, and blue.
+- `rgb` (`table`) - The RGB colour as a table with three elements: red, green, and blue.
 
-Returns:
+- `factor` (`number`) - A factor between 0 (fully desaturated) and 1 (fully saturated).
 
-- The complementary colour as a table with three elements: red, green, and blue.
 
-Returns the complementary colour of an RGB colour.
+**Returns**
 
-Example:
+`table` - The adjusted RGB colour as a table with three elements: red, green, and blue.
+
+## colour:complementary
+
+Returns the complementary colour of a given colour.
 
 ```lua
-glu.colour:complementary({255, 0, 0})
+colour:complementary(rgb)
 ```
 
-Returns:
+**Parameters**
+
+- `rgb` (`table`) - The RGB colour as a table with three elements: red, green, and blue.
+
+
+**Returns**
+
+`table` - The complementary RGB colour as a table with three elements: red, green, and blue.
+
+## colour:darken
+
+Darkens a colour by a given amount.
 
 ```lua
-{0, 255, 255}
+colour:darken(rgb, amount)
 ```
 
-## glu.colour:darken
+**Parameters**
+
+- `rgb` (`table`) - The RGB colour as a table with three elements: red, green, and blue.
+
+- `amount` (`number`) - The amount to darken the colour by.
+
+
+**Returns**
+
+`table` - The darkened RGB colour as a table with three elements: red, green, and blue.
+
+## colour:generate_triad
+
+Generates the triad colours of a given colour.
 
 ```lua
-glu.colour:darken(rgb, amount)
+colour:generate_triad(rgb)
 ```
 
-Parameters:
+**Parameters**
 
-- `rgb`: The RGB colour as a table with three elements: red, green, and blue.
-- `amount`: The amount to darken the colour by. (Optional, defaults to 30)
+- `rgb` (`table`) - The RGB colour as a table with three elements: red, green, and blue.
 
-Returns:
 
-- The darkened colour as a table with three elements: red, green, and blue.
+**Returns**
 
-Darkens an RGB colour by a given amount.
+`table` - A table of RGB colours that are the triad of the given colour.
 
-Example:
+## colour:grayscale
+
+Converts a colour to its grayscale equivalent.
 
 ```lua
-glu.colour:darken({255, 255, 255}, 50)
+colour:grayscale(rgb)
 ```
 
-Returns:
+**Parameters**
 
-```lua
-{255, 204, 204}
-```
+- `rgb` (`table`) - The RGB colour as a table with three elements: red, green, and blue.
 
-## glu.colour:interpolate
 
-```lua
-glu.colour:interpolate(rgb1, rgb2, step)
-```
+**Returns**
 
-Parameters:
+`table` - The grayscale RGB colour as a table with three elements: red, green, and blue.
 
-- `rgb1`: The first RGB colour as a table with three elements: red, green, and blue.
-- `rgb2`: The second RGB colour as a table with three elements: red, green, and blue.
-- `step`: The current transition percentage as a whole number between the two colours, with 0 being the first colour and 100 being the second colour.
-
-Returns:
-
-- The interpolated colour as a table with three elements: red, green, and blue.
+## colour:interpolate
 
 Interpolates between two RGB colours based on a step value. Functionally,
 it takes two colours and returns a third colour somewhere between the
@@ -79,244 +97,112 @@ two colours, based on the step value. Generally used to fade between two
 colours. The step value is the current transition percentage as a whole
 number between the two colours, with 0 being the first colour and 100 being
 the second colour.
-
 Example:
+colour:interpolate({255, 0, 0}, {0, 0, 255}, 50)
+Returns: {127, 0, 127}
 
 ```lua
-glu.colour:interpolate({255, 0, 0}, {0, 0, 255}, 50)
+colour:interpolate(rgb1, rgb2, step)
 ```
 
-Returns:
+**Parameters**
 
-```lua
-{127, 0, 127}
-```
+- `rgb1` (`table`) - The first RGB colour as a table with three elements: red, green, and blue.
 
-## glu.colour:is_light
+- `rgb2` (`table`) - The second RGB colour as a table with three elements: red, green, and blue.
 
-```lua
-glu.colour:is_light(rgb)
-```
+- `step` (`number`) - The step value between 1 and 100.
 
-Parameters:
 
-- `rgb`: The RGB colour as a table with three elements: red, green, and blue.
+**Returns**
 
-Returns:
+`table` - The interpolated RGB colour as a table with three elements: red, green, and blue.
 
-- `true` if the colour is light, `false` otherwise.
+## colour:is_light
 
 Determines if a colour is a light colour.
 
-Example:
-
 ```lua
-glu.colour:is_light({255, 255, 255})
+colour:is_light(rgb)
 ```
 
-Returns:
+**Parameters**
+
+- `rgb` (`table`) - The RGB colour as a table with three elements: red, green, and blue.
+
+
+**Returns**
+
+`boolean` - True if the colour is light, false otherwise.
+
+## colour:lighten
+
+Lightens a colour by a given amount.
 
 ```lua
-true
+colour:lighten(rgb, amount)
 ```
 
-## glu.colour:lighten
+**Parameters**
+
+- `rgb` (`table`) - The RGB colour as a table with three elements: red, green, and blue.
+
+- `amount` (`number`) - The amount to lighten the colour by. (Optional, defaults to 30)
+
+
+**Returns**
+
+`table` - The lightened RGB colour as a table with three elements: red, green, and blue.
+
+## colour:lighten_or_darken
+
+Lightens or darkens the first colour by a given amount based on a comparison with the second colour.
 
 ```lua
-glu.colour:lighten(rgb, amount)
+colour:lighten_or_darken(rgb_compare, rgb_colour, amount)
 ```
 
-Parameters:
+**Parameters**
 
-- `rgb`: The RGB colour as a table with three elements: red, green, and blue.
-- `amount`: The amount to lighten the colour by. (Optional, defaults to 30)
+- `rgb_compare` (`table`) - The first RGB colour as a table with three elements: red, green, and blue.
 
-Returns:
+- `rgb_colour` (`table`) - The second RGB colour as a table with three elements: red, green, and blue.
 
-- The lightened colour as a table with three elements: red, green, and blue.
+- `amount` (`number`) - The amount to lighten or darken the colour by. (Optional, defaults to 85)
 
-Lightens an RGB colour by a given amount.
 
-Example:
+**Returns**
 
-```lua
-glu.colour:lighten({255, 0, 0}, 50)
-```
+`table` - The adjusted RGB colour as a table with three elements: red, green, and blue. Unless the colours are already constrasted, in which case the original colour is returned.
 
-Returns:
-
-```lua
-{255, 50, 50}
-```
-
-## glu.colour:lighten_or_darken
-
-```lua
-glu.colour:lighten_or_darken(rgb_colour, rgb_compare, amount)
-```
-
-Parameters:
-
-- `rgb_colour`: The RGB colour as a table with three elements: red, green, and blue.
-- `rgb_compare`: The RGB colour to compare to as a table with three elements: red, green, and blue.
-- `amount`: The amount to lighten or darken the colour by. (Optional, defaults to 85)
-
-Returns:
-
-- The adjusted RGB colour as a table with three elements: red, green, and blue.
-
-Adjusts an RGB colour to be lighter or darker based on the lightness of
-another colour.
-
-Example:
-
-```lua
-glu.colour:lighten_or_darken({255, 0, 0}, {0, 0, 255}, 50)
-```
-
-Returns:
-
-```lua
-{255, 50, 50}
-```
-
-## glu.colour:grayscale
-
-```lua
-glu.colour:grayscale(rgb)
-```
-
-Parameters:
-
-- `rgb`: The RGB colour as a table with three elements: red, green, and blue.
-
-Returns:
-
-- The grayscale colour as a table with three elements: red, green, and blue.
-
-Converts an RGB colour to its grayscale equivalent.
-
-Example:
-
-```lua
-glu.colour:grayscale({255, 255, 255})
-```
-
-Returns:
-
-```lua
-{255, 255, 255}
-```
-
-## glu.colour:adjust_saturation
-
-```lua
-glu.colour:adjust_saturation(rgb, factor)
-```
-
-Parameters:
-
-- `rgb`: The RGB colour as a table with three elements: red, green, and blue.
-- `factor`: A factor between 0 (fully desaturated) and 1 (fully saturated).
-
-Returns:
-
-- The adjusted RGB colour as a table with three elements: red, green, and blue.
-
-Adjusts the saturation of an RGB colour by a given factor.
-
-Example:
-
-```lua
-glu.colour:adjust_saturation({255, 255, 255}, 0.5)
-```
-
-Returns:
-
-```lua
-{255, 255, 255}
-```
-
-## glu.colour:random
-
-```lua
-glu.colour:random()
-```
-
-Returns:
-
-- The random RGB colour as a table with three elements: red, green, and blue.
+## colour:random
 
 Generates a random RGB colour.
 
-Example:
-
 ```lua
-glu.colour:random()
+colour:random()
 ```
 
-Returns:
+**Returns**
 
-```lua
-{255, 255, 255}
-```
+`table` - A random RGB colour as a table with three elements: red, green, and blue.
 
-## glu.colour:random_shade
-
-```lua
-glu.colour:random_shade(rgb, range)
-```
-
-Parameters:
-
-- `rgb`: The RGB colour as a table with three elements: red, green, and blue.
-- `range`: The range to adjust the colour by (e.g., 50 means +/- 50 for R, G, and B). (Optional, defaults to 50)
-
-Returns:
-
-- The random shade of the given colour as a table with three elements: red, green, and blue.
+## colour:random_shade
 
 Generates a random shade of a given colour within a range.
 
-Example:
-
 ```lua
-glu.colour:random_shade({255, 255, 255}, 50)
+colour:random_shade(rgb, range)
 ```
 
-Returns:
+**Parameters**
 
-```lua
-{255, 255, 255}
-```
+- `rgb` (`table`) - The RGB colour as a table with three elements: red, green, and blue.
 
-## glu.colour:generate_triad
+- `range` (`number`) - The range to adjust the colour by (e.g., 50 means +/- 50 for R, G, and B). (Optional, defaults to 50)
 
-```lua
-glu.colour:generate_triad(rgb)
-```
 
-Parameters:
+**Returns**
 
-- `rgb`: The RGB colour as a table with three elements: red, green, and blue.
+`table` - A random RGB colour that is a shade of the given colour.
 
-Returns:
-
-- The triad colours of the given colour as a table with three elements: red, green, and blue.
-
-Generates the triad colours of a given colour.
-
-Example:
-
-```lua
-glu.colour:generate_triad({46,36,232})
-```
-
-Returns:
-
-```lua
-{
-  { 216, 204, 204 },
-  { 46, 204, 204 }
-}
-```
