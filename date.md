@@ -2,14 +2,15 @@
 
 ## date:shms
 
-Converts the number of seconds to a human-readable strings of hours, minutes, and seconds.
-For example: 350 seconds is "05:50"
-If the optional argument is provided, it will be used as the format string
-as 5m 50s
+Converts the number of seconds to a human-readable strings of hours,
+minutes, and seconds.
+
+If the optional argument is provided, it will be used as the format
+string as 5m 50s
+
 Ripped off from https://github.com/Mudlet/Mudlet/blob/development/src/mudlet-lua/lua/Other.lua
 But doesn't force colours into the output.
-@type function
-@overload fun(seconds: number, as_string: boolean|nil): string
+
 
 ```lua
 date:shms(seconds, as_string)
@@ -24,5 +25,19 @@ date:shms(seconds, as_string)
 
 **Returns**
 
-`string` - If `as_string` is true, returns a single formatted string.
+`string,string,string|string` - If `as_string` is false or not provided, returns hours, minutes, and seconds as strings, otherwise returns a single formatted string.
+
+**Examples**
+
+```lua
+date:shms(350)
+-- "00"
+-- "05"
+-- "50"
+```
+
+```lua
+date:shms(350, true)
+-- "5m 50s"
+```
 

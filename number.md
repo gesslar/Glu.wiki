@@ -4,6 +4,7 @@
 
 Rounds a number to a specified number of decimal places.
 
+
 ```lua
 number:round(num, digits)
 ```
@@ -18,4 +19,11 @@ number:round(num, digits)
 **Returns**
 
 `number` - The rounded number.
+
+**Examples**
+
+```lua
+number:round(3.14159, 2)
+-- 3.14
+```
 

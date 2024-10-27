@@ -3,7 +3,12 @@
 ## http:delete
 
 Makes a DELETE request to the given URL.
-@type function
+
+The options table may consist of the following keys:
+
+- `url` (`string`) - The URL to request.
+- `headers` (`table`) - The headers to send with the request.
+
 
 ```lua
 http:delete(options, cb)
@@ -18,12 +23,23 @@ http:delete(options, cb)
 
 **Returns**
 
-`http_request` - The HTTP request object.
+`table` - The HTTP request object.
+
+**Examples**
+
+```lua
+http:delete({
+  url = "http://example.com/file.txt"
+}, function(response) end)
+```
 
 ## http:download
 
 Downloads a file from the given URL and saves it to the specified path.
-@type function
+You may certainly also use the `get` or `request` methods to download a
+file, however, this is a bit more convenient as it does some checking
+for you.
+
 
 ```lua
 http:download(options, cb)
@@ -38,12 +54,26 @@ http:download(options, cb)
 
 **Returns**
 
-`http_request` - The HTTP request object.
+`table` - The HTTP request object.
+
+**Examples**
+
+```lua
+http:download({
+  url = "http://example.com/file.txt",
+  saveTo = "path/to/file.txt"
+}, function(response) end)
+```
 
 ## http:get
 
 Makes a GET request to the given URL.
-@type function
+
+The options table may consist of the following keys:
+
+- `url` (`string`) - The URL to request.
+- `headers` (`table`) - The headers to send with the request.
+
 
 ```lua
 http:get(options, cb)
@@ -58,12 +88,25 @@ http:get(options, cb)
 
 **Returns**
 
-`http_request` - The HTTP request object.
+`table` - The HTTP request object.
+
+**Examples**
+
+```lua
+http:get({
+  url = "http://example.com/file.txt"
+}, function(response) end)
+```
 
 ## http:post
 
 Makes a POST request to the given URL.
-@type function
+
+The options table may consist of the following keys:
+
+- `url` (`string`) - The URL to request.
+- `headers` (`table`) - The headers to send with the request.
+
 
 ```lua
 http:post(options, cb)
@@ -78,12 +121,25 @@ http:post(options, cb)
 
 **Returns**
 
-`http_request` - The HTTP request object.
+`table` - The HTTP request object.
+
+**Examples**
+
+```lua
+http:post({
+  url = "http://example.com/file.txt"
+}, function(response) end)
+```
 
 ## http:put
 
 Makes a PUT request to the given URL.
-@type function
+
+The options table may consist of the following keys:
+
+- `url` (`string`) - The URL to request.
+- `headers` (`table`) - The headers to send with the request.
+
 
 ```lua
 http:put(options, cb)
@@ -98,12 +154,27 @@ http:put(options, cb)
 
 **Returns**
 
-`http_request` - The HTTP request object.
+`table` - The HTTP request object.
+
+**Examples**
+
+```lua
+http:put({
+  url = "http://example.com/file.txt"
+}, function(response) end)
+```
 
 ## http:request
 
-Makes a request to the given URL.
-@type function
+Makes a request to the given URL. Use this option for any HTTP method
+that is not: `GET`, `POST`, `PUT`, or `DELETE`.
+
+The options table may consist of the following keys:
+
+- `url` (`string`) - The URL to request.
+- `method` (`string`) - The HTTP method to use.
+- `headers` (`table`) - The headers to send with the request.
+
 
 ```lua
 http:request(options, cb)
@@ -118,5 +189,13 @@ http:request(options, cb)
 
 **Returns**
 
-`http_request` - The HTTP request object.
+`table` - The HTTP request object.
+
+**Examples**
+
+```lua
+http:request({
+  url = "http://example.com/file.txt"
+}, function(response) end)
+```
 

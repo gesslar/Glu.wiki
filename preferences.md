@@ -16,12 +16,22 @@ preferences:load_prefs(pkg, file, defaults)
 
 - `file` (`string`) - The file name.
 
-- `defaults` (`table`) - The default values.
+- `defaults` (`table`) - A table of default values for those which are missing.
 
 
 **Returns**
 
 `table` - The loaded preferences.
+
+**Examples**
+
+```lua
+-- Load preferences from the "my_package" package
+preferences:load_prefs("my_package", "settings.json", {
+  default_value = 1,
+  another_value = "hello"
+})
+```
 
 ## preferences:save_prefs
 
@@ -42,7 +52,12 @@ preferences:save_prefs(pkg, file, prefs)
 - `prefs` (`table`) - The preferences to save.
 
 
-**Returns**
+**Examples**
 
-`nil` - 
+```lua
+preferences:save_prefs("my_package", "settings.json", {
+  default_value = 1,
+  another_value = "hello"
+})
+```
 

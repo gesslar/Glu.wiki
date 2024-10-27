@@ -2,7 +2,7 @@
 
 ## timer:kill_multi
 
-Kills a multi timer
+Kills a multi timer by name.
 
 ```lua
 timer:kill_multi(name)
@@ -19,11 +19,14 @@ timer:kill_multi(name)
 
 **Examples**
 
-glu.timer.kill_multi("Greetings")
+```lua
+timer.kill_multi("Greetings")
+```
 
 ## timer:multi
 
 Creates nested timers and returns true if successful.
+
 
 ```lua
 timer:multi(name, def, delay)
@@ -44,11 +47,27 @@ timer:multi(name, def, delay)
 
 **Examples**
 
-glu.timer.multi("Greetings", {
-{ func = function() echo("hi\n") end },
-{ func = function() echo("there\n") end },
-{ func = function() echo("you\n") end },
-{ func = function() echo("amazing\n") end },
-{ func = function() echo("developer\n") end },
+```lua
+-- At intervals of 5 seconds, print "hi", "there", "you", "amazing", and
+-- "developer"
+timer.multi("Greetings", {
+  { func = function() echo("hi\n") end },
+  { func = function() echo("there\n") end },
+  { func = function() echo("you\n") end },
+  { func = function() echo("amazing\n") end },
+  { func = function() echo("developer\n") end },
+}, 5)
+```
+
+```lua
+-- After 1s, print "hi", after 3s, print "there", after 6s, print "you",
+-- after 10s, print "amazing", and after 15s, print "developer"
+timer.multi("Greetings", {
+  { delay = 1, func = function() echo("hi\n") end },
+  { delay = 2, func = function() echo("there\n") end },
+  { delay = 3, func = function() echo("you\n") end },
+  { delay = 4, func = function() echo("amazing\n") end },
+  { delay = 5, func = function() echo("developer\n") end },
 })
+```
 
