@@ -1,5 +1,27 @@
 # colour
 
+## colour:adjust_colour
+
+Lightens or darkens a colour by a given amount.
+
+
+```lua
+colour:adjust_colour(rgb, amount, lighten)
+```
+
+**Parameters**
+
+- `rgb` (`table`) - The RGB colour as a table with three elements: red, green, and blue.
+
+- `amount` (`number`) - The amount to adjust the colour by.
+
+- `lighten` (`boolean`) - Whether to lighten (true) or darken (false) the colour.
+
+
+**Returns**
+
+`table` - The adjusted RGB colour as a table with three elements: red, green, and blue.
+
 ## colour:adjust_saturation
 
 Adjusts the saturation of a colour by a given factor.
@@ -53,6 +75,8 @@ colour:complementary({ 150, 150, 150 })
 ## colour:darken
 
 Darkens a colour by a given amount.
+
+
 
 ```lua
 colour:darken(rgb, amount)
@@ -164,6 +188,7 @@ colour:interpolate({255, 0, 0}, {0, 0, 255}, 50)
 
 Determines if a colour is a light colour.
 
+
 ```lua
 colour:is_light(rgb)
 ```
@@ -187,6 +212,8 @@ colour:is_light({255, 255, 255})
 ## colour:lighten
 
 Lightens a colour by a given amount.
+
+
 
 ```lua
 colour:lighten(rgb, amount)
@@ -213,6 +240,8 @@ colour:lighten({100,100,100},50)
 ## colour:lighten_or_darken
 
 Lightens or darkens the first colour by a given amount based on a comparison with the second colour.
+If the colours are already contrasting, the original colour is returned.
+
 
 
 ```lua

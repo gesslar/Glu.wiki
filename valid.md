@@ -1,6 +1,6 @@
 # valid
 
-## valid:associative_table
+## valid:associative
 
 Asserts that the value is an associative table. No return value, but an
 error is thrown if the assertion fails. No error is thrown if the value
@@ -8,7 +8,7 @@ is nil and nil is allowed.
 
 
 ```lua
-valid:associative_table(value, argument_index, nil_allowed)
+valid:associative(value, argument_index, nil_allowed)
 ```
 
 **Parameters**
@@ -25,18 +25,18 @@ valid:associative_table(value, argument_index, nil_allowed)
 ```lua
 function my_function(values)
   -- values must be an associative table
-  valid:associative_table(values, 1, false)
+  valid:associative(values, 1, false)
 end
 ```
 
-## valid:indexed_table
+## valid:indexed
 
 Asserts that the value is an indexed table. No return value, but an error
 is thrown if the assertion fails. No error is thrown if the value is nil
 and nil is allowed.
 
 ```lua
-valid:indexed_table(value, argument_index, nil_allowed)
+valid:indexed(value, argument_index, nil_allowed)
 ```
 
 **Parameters**
@@ -53,7 +53,38 @@ valid:indexed_table(value, argument_index, nil_allowed)
 ```lua
 function my_function(values)
   -- values must be an indexed table
-  valid:indexed_table(values, 1, false)
+  valid:indexed(values, 1, false)
+end
+```
+
+## valid:n_uniform
+
+Asserts that all elements in the table are of the same type. No return
+value, but an error is thrown if the assertion fails. No error is thrown
+if the value is nil and nil is allowed.
+
+
+```lua
+valid:n_uniform(value, expected_type, argument_index, nil_allowed)
+```
+
+**Parameters**
+
+- `value` (`table`) - The value to validate.
+
+- `expected_type` (`string`) - The expected type of the value.
+
+- `argument_index` (`number`) - The index of the argument.
+
+- `nil_allowed` (`boolean`) - Whether nil is allowed (default false)
+
+
+**Examples**
+
+```lua
+function my_function(values)
+  -- values must be a table containing only numbers
+  valid:n_uniform(values, "number", 1, false)
 end
 ```
 
@@ -85,6 +116,22 @@ function my_function(name)
   valid:not_empty(name, 1, false)
 end
 ```
+
+## valid:object
+
+Asserts that the value is an object. No return value, but an error is
+thrown if the assertion fails. No error is thrown if the value is nil
+and nil is allowed.
+
+
+```lua
+valid:object(value)
+```
+
+**Parameters**
+
+- `value` (`any`) - The value to validate.
+
 
 ## valid:regex
 
@@ -264,34 +311,23 @@ function my_function(name, age)
 end
 ```
 
-## valid:uniform_type
+## valid:type_or_nil
 
-Asserts that all elements in the table are of the same type. No return
-value, but an error is thrown if the assertion fails. No error is thrown
-if the value is nil and nil is allowed.
+Asserts that the value is of the expected type or nil. No return value,
+but an error is thrown if the assertion fails. No error is thrown if the
+value is nil and nil is allowed.
 
 
 ```lua
-valid:uniform_type(value, expected_type, argument_index, nil_allowed)
+valid:type_or_nil(value, expected_type, argument_index)
 ```
 
 **Parameters**
 
-- `value` (`table`) - The value to validate.
+- `value` (`any`) - The value to validate.
 
 - `expected_type` (`string`) - The expected type of the value.
 
 - `argument_index` (`number`) - The index of the argument.
 
-- `nil_allowed` (`boolean`) - Whether nil is allowed (default false)
-
-
-**Examples**
-
-```lua
-function my_function(values)
-  -- values must be a table containing only numbers
-  valid:uniform_type(values, "number", 1, false)
-end
-```
 

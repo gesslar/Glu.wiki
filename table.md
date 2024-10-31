@@ -47,31 +47,7 @@ end)
 -- {a = 97, b = 98, c = 99}
 ```
 
-## table:distinct
-
-Takes a table and returns a new table with the distinct elements of the original table.
-
-```lua
-table:distinct(t)
-```
-
-**Parameters**
-
-- `t` (`table`) - The table to get the distinct elements from.
-
-
-**Returns**
-
-`table` - A new table with the distinct elements of the original table.
-
-**Examples**
-
-```lua
-table:distinct({1, 2, 2, 3, 4, 4, 5})
--- {1, 2, 3, 4, 5}
-```
-
-## table:is_associative
+## table:associative
 
 Checks if a table is associative (has non-integer keys).
 
@@ -79,7 +55,7 @@ Returns true if the table is associative (has non-integer keys).
 
 
 ```lua
-table:is_associative(t)
+table:associative(t)
 ```
 
 **Parameters**
@@ -94,11 +70,285 @@ table:is_associative(t)
 **Examples**
 
 ```lua
-table:is_associative({a = 1, b = 2, c = 3})
+table:associative({a = 1, b = 2, c = 3})
 -- true
 ```
 
-## table:is_indexed
+## table:chunk
+
+Returns a table of tables, each containing a slice of the original table
+of specified size. If there are not enough elements to fill the last
+chunk, the last chunk will contain the remaining elements.
+
+```lua
+table:chunk(t, size)
+```
+
+**Parameters**
+
+- `t` (`table`) - The table to chunk.
+
+- `size` (`number`) - The size of each chunk.
+
+
+**Returns**
+
+`table` - A table of tables, each containing a slice of the original table.
+
+**Examples**
+
+```lua
+table:chunk({1, 2, 3, 4, 5}, 2)
+-- {{1, 2}, {3, 4}, {5}}
+```
+
+## table:concat
+
+Creates a new table by concatenating the original table with any
+additional arrays and/or values. If the arguments contains tables, they
+will be concatenated with the original table. Otherwise, the values will
+be added to the end of the original table.
+@param ... table|any - Additional tables and/or values to concatenate.
+
+```lua
+table:concat(tbl)
+```
+
+**Parameters**
+
+- `tbl` (`table`) - The first table to concatenate.
+
+
+**Returns**
+
+`table` - A new table containing the concatenated tables.
+
+**Examples**
+
+```lua
+table:concat({1}, 2, {3}, {{4}})
+-- {1, 2, 3, {4}}
+```
+
+## table:drop
+
+Returns a new table with the first n elements removed.
+
+```lua
+table:drop(tbl, n)
+```
+
+**Parameters**
+
+- `tbl` (`table`) - The table to drop the first n elements from.
+
+- `n` (`number`) - The number of elements to drop from the table.
+
+
+**Returns**
+
+`table` - A new table with the first n elements removed.
+
+**Examples**
+
+```lua
+table:drop({1, 2, 3, 4, 5}, 3)
+-- {4, 5}
+```
+
+## table:dropRight
+
+Returns a new table with the last n elements removed.
+
+```lua
+table:dropRight(tbl, n)
+```
+
+**Parameters**
+
+- `tbl` (`table`) - The table to drop the last n elements from.
+
+- `n` (`number`) - The number of elements to drop from the table.
+
+
+**Returns**
+
+`table` - A new table with the last n elements removed.
+
+**Examples**
+
+```lua
+table:dropRight({1, 2, 3, 4, 5}, 3)
+-- {1, 2}
+```
+
+## table:fill
+
+Fills a table with a value from the start index to the stop index. If the
+start index is not provided, it will fill from the beginning of the table.
+If the stop index is not provided, it will fill to the end of the table.
+
+*Note: Filling a table with nil will essentially render it "empty".*
+
+
+```lua
+table:fill(tbl, value, start, stop)
+```
+
+**Parameters**
+
+- `tbl` (`table`) - The table to fill.
+
+- `value` (`any`) - The value to fill the table with.
+
+- `start` (`number|nil`) - The start index to fill the table with.
+
+- `stop` (`number|nil`) - The stop index to fill the table with.
+
+
+**Returns**
+
+`table` - The filled table.
+
+**Examples**
+
+```lua
+table:fill({1, 2, 3, 4, 5}, "x")
+-- {"x", "x", "x", "x", "x"}
+```
+
+## table:findIndex
+
+Returns the index of the first element in a table that satisfies a
+predicate function.
+
+```lua
+table:findIndex(tbl, fn)
+```
+
+**Parameters**
+
+- `tbl` (`table`) - The table to find the index of the first element in.
+
+- `fn` (`function`) - The predicate function to satisfy.
+
+
+**Returns**
+
+`number|nil` - The index of the first element that satisfies the predicate function, or nil if no element satisfies the predicate.
+
+**Examples**
+
+```lua
+table:findIndex({1, 2, 3, 4, 5}, function(i, v) return v > 3 end)
+-- 4
+```
+
+## table:findLastIndex
+
+Returns the index of the last element in a table that satisfies a
+predicate function.
+
+```lua
+table:findLastIndex(tbl, fn)
+```
+
+**Parameters**
+
+- `tbl` (`table`) - The table to find the index of the last element in.
+
+- `fn` (`function`) - The predicate function to satisfy.
+
+
+**Returns**
+
+`number|nil` - The index of the last element that satisfies the predicate function, or nil if no element satisfies the predicate.
+
+**Examples**
+
+```lua
+table:findLastIndex({1, 2, 3, 4, 5}, function(i, v) return v > 3 end)
+-- 4
+```
+
+## table:flatten
+
+Flattens a table of tables into a single table.
+
+```lua
+table:flatten(tbl)
+```
+
+**Parameters**
+
+- `tbl` (`table`) - The table to flatten.
+
+
+**Returns**
+
+`table` - A new table containing the flattened table.
+
+**Examples**
+
+```lua
+table:flatten({1, {2, {3, {4}}, 5}})
+-- {1, 2, 3, 4, 5}
+```
+
+## table:flattenDeep
+
+Flattens a table of tables into a single table recursively.
+
+```lua
+table:flattenDeep(tbl)
+```
+
+**Parameters**
+
+- `tbl` (`table`) - The table to flatten recursively.
+
+
+**Returns**
+
+`table` - A new table containing the flattened table.
+
+**Examples**
+
+```lua
+table:flattenDeep({1, {2, {3, {4}}, 5}})
+-- {1, 2, 3, 4, 5}
+```
+
+## table:functions
+
+Returns a table of methods for a given table. A method is a function that
+uses the `:` accessor syntax and the value of self is implicitly passed
+to function.
+
+
+```lua
+table:functions(tbl, inherited)
+```
+
+**Parameters**
+
+- `tbl` (`table`) - The table to get the methods from.
+
+- `inherited` (`boolean`) - Whether to include inherited methods.
+
+
+**Returns**
+
+`table` - A table of the string names of the methods.
+
+**Examples**
+
+```lua
+table:methods(object, true)
+-- {"method1", "method2"}
+```
+
+## table:indexed
 
 Checks if a table is indexed (like an array).
 
@@ -106,7 +356,7 @@ Returns true if the table is indexed (like an array).
 
 
 ```lua
-table:is_indexed(t)
+table:indexed(t)
 ```
 
 **Parameters**
@@ -121,8 +371,32 @@ table:is_indexed(t)
 **Examples**
 
 ```lua
-table:is_indexed({1, 2, 3})
+table:indexed({1, 2, 3})
 -- true
+```
+
+## table:initial
+
+Returns a new table with the last element removed.
+
+```lua
+table:initial(tbl)
+```
+
+**Parameters**
+
+- `tbl` (`table`) - The table to remove the last element from.
+
+
+**Returns**
+
+`table` - A new table with the last element removed.
+
+**Examples**
+
+```lua
+table:initial({1, 2, 3, 4, 5})
+-- {1, 2, 3, 4}
 ```
 
 ## table:map
@@ -154,6 +428,163 @@ table:map({1, 2, 3}, function(k, v) return v * 2 end)
 -- {2, 4, 6}
 ```
 
+## table:n_cast
+
+Casts a value to an indexed table if it is not already one.
+
+@param ...any - The value to cast.
+
+
+```lua
+table:n_cast()
+```
+
+**Returns**
+
+`table` - A new indexed table with the value or the value itself if it is already indexed.
+
+**Examples**
+
+```lua
+table:n_cast(1)
+-- {1}
+```
+
+## table:n_distinct
+
+Takes a table and returns a new table with the distinct elements of the original table.
+
+```lua
+table:n_distinct(t)
+```
+
+**Parameters**
+
+- `t` (`table`) - The table to get the distinct elements from.
+
+
+**Returns**
+
+`table` - A new table with the distinct elements of the original table.
+
+**Examples**
+
+```lua
+table:n_distinct({1, 2, 2, 3, 4, 4, 5})
+-- {1, 2, 3, 4, 5}
+```
+
+## table:n_reduce
+
+Reduces a table to a single value using a function.
+
+```lua
+table:n_reduce(t, fn, initial)
+```
+
+**Parameters**
+
+- `t` (`table`) - The table to reduce.
+
+- `fn` (`function`) - The function to reduce the table with.
+
+- `initial` (`any`) - The initial value to reduce the table with.
+
+
+**Returns**
+
+`any` - The reduced value.
+
+**Examples**
+
+```lua
+table:reduce({1, 2, 3}, function(acc, v) return acc + v end, 0)
+-- 6
+```
+
+## table:n_uniform
+
+Checks if all elements in the table are of the same type.
+
+```lua
+table:n_uniform(t, typ)
+```
+
+**Parameters**
+
+- `t` (`table`) - The table to check.
+
+- `typ` (`string`) - The type to check for.
+
+
+**Returns**
+
+`boolean` - True if all elements are of the same type, false otherwise.
+
+**Examples**
+
+```lua
+table:n_uniform({1, 2, 3}, "number")
+-- true
+```
+
+## table:new_weak
+
+Creates a new table with weak references. Valid options are "v" for
+weak values, "k" for weak keys, and "kv" or "vk" for weak keys and
+values.
+
+```lua
+table:new_weak(opt)
+```
+
+**Parameters**
+
+- `opt` (`string`) - The reference type.
+
+
+**Returns**
+
+`table` - A new table with weak references.
+
+**Examples**
+
+```lua
+table:new_weak("v")
+-- A table with weak value references
+```
+
+## table:object
+
+Checks if a table is an object.
+
+
+```lua
+table:object(tbl)
+```
+
+**Parameters**
+
+- `tbl` (`table`) - The table to check.
+
+
+**Returns**
+
+`boolean` - Whether the table is an object.
+
+**Examples**
+
+```lua
+local object1 = {1,2,3}
+local object2 = {}
+setmetatable(object2, { __index = object1 })
+
+table:object(object1)
+-- false
+table:object(object2)
+-- true
+```
+
 ## table:pop
 
 Removes and returns the last element of a table.
@@ -176,6 +607,33 @@ table:pop(t)
 ```lua
 table:pop({1, 2, 3})
 -- 3
+```
+
+## table:pull
+
+Returns a table with all of the specified values removed. This operation
+is destructive and modifies the original table, consequently, it is not
+necessary to capture the return value.
+@param ... any - The values to remove from the table.
+
+```lua
+table:pull(tbl)
+```
+
+**Parameters**
+
+- `tbl` (`table`) - The table to remove the values from.
+
+
+**Returns**
+
+`table` - A table with the specified values removed.
+
+**Examples**
+
+```lua
+table:pull({ 1, 5, 2, 4, 5, 2, 3, 4, 5, 1 }, 2, 5)
+-- { 1, 4, 3, 4, 1 }
 ```
 
 ## table:push
@@ -204,6 +662,69 @@ table:push({1, 2, 3}, 4)
 -- 4
 ```
 
+## table:remove
+
+Removes and returns a slice of a table from the start index to the stop
+index. If the stop index is not provided, it will only remove the element
+at the start index. A second return value is also provided containing the
+removed slice.
+
+```lua
+table:remove(t, start, stop)
+```
+
+**Parameters**
+
+- `t` (`table`) - The table to remove the slice from.
+
+- `start` (`number`) - The start index of the slice.
+
+- `stop` (`number|nil`) - The stop index of the slice.
+
+
+**Returns**
+
+`table` - A new table containing the removed slice.
+
+**Examples**
+
+```lua
+table:remove({1, 2, 3, 4, 5}, 2, 4)
+-- {1, 5}
+-- {2, 3, 4}
+```
+```lua
+table:remove({1, 2, 3, 4, 5}, 2)
+-- {1, 3, 4, 5}
+-- {2}
+```
+
+## table:reverse
+
+Reverses the order of an indexed table. This operation is destructive and
+modifies the original table, consequently, it is not necessary to capture
+the return value.
+
+```lua
+table:reverse(tbl)
+```
+
+**Parameters**
+
+- `tbl` (`table`) - The table to reverse.
+
+
+**Returns**
+
+`table` - The reversed table.
+
+**Examples**
+
+```lua
+table:reverse({1, 2, 3, 4, 5})
+-- {5, 4, 3, 2, 1}
+```
+
 ## table:shift
 
 Removes and returns the first element of a table.
@@ -228,30 +749,65 @@ table:shift({1, 2, 3})
 -- 1
 ```
 
-## table:uniform_type
+## table:slice
 
-Checks if all elements in the table are of the same type.
+Returns a slice of a table from the start index to the stop index. If the
+stop index is not provided, it will slice to the end of the table.
+
 
 ```lua
-table:uniform_type(t, typ)
+table:slice(t, start, stop)
 ```
 
 **Parameters**
 
-- `t` (`table`) - The table to check.
+- `t` (`any`) - The table to slice.
 
-- `typ` (`string`) - The type to check for.
+- `start` (`number`) - The start index of the slice.
+
+- `stop` (`number|nil`) - The stop index of the slice.
 
 
 **Returns**
 
-`boolean` - True if all elements are of the same type, false otherwise.
+`table` - A new table containing the slice of the original table.
 
 **Examples**
 
 ```lua
-table:uniform_type({1, 2, 3}, "number")
--- true
+table:slice({1, 2, 3, 4, 5}, 2, 4)
+-- {2, 3, 4}
+```
+```lua
+table:slice({1, 2, 3, 4, 5}, 2)
+-- {2, 3, 4, 5}
+```
+
+## table:uniq
+
+Returns a new table with duplicate values removed. This operation is
+destructive and modifies the original table, consequently, it is not
+necessary to capture the return value. The first instance of each value
+is retained.
+
+```lua
+table:uniq(tbl)
+```
+
+**Parameters**
+
+- `tbl` (`table`) - The table to remove duplicates from.
+
+
+**Returns**
+
+`table` - A new table with duplicates removed.
+
+**Examples**
+
+```lua
+table:uniq({1, 2, 3, 4, 5, 1, 2, 3})
+-- {1, 2, 3, 4, 5}
 ```
 
 ## table:unshift
@@ -302,5 +858,49 @@ table:values(t)
 ```lua
 table:values({a = 1, b = 2, c = 3})
 -- {1, 2, 3}
+```
+
+## table:weak
+
+Checks if a table has weak references.
+
+```lua
+table:weak(tbl)
+```
+
+**Parameters**
+
+- `tbl` (`table`) - The table to check.
+
+
+**Returns**
+
+`boolean` - Whether the table has weak references.
+
+**Examples**
+
+```lua
+table:weak(table:new_weak("v"))
+-- true
+```
+
+## table:zip
+
+Zips multiple tables together. The tables must all be of the same length.
+@param ... table - The tables to zip together.
+
+```lua
+table:zip()
+```
+
+**Returns**
+
+`table` - A new table containing the zipped tables.
+
+**Examples**
+
+```lua
+table:zip({1, 2, 3}, {4, 5, 6}, {7, 8, 9})
+-- {{1, 4, 7}, {2, 5, 8}, {3, 6, 9}}
 ```
 
