@@ -12,7 +12,7 @@ glu.new(pkg, module_dir_name)
 
 - `pkg` (`string`) - The name of the package to which this module belongs.
 
-- `module_dir_name` (`string`) - The directory name inside the package directory where the modules are located.
+- `module_dir_name` (`string|nil`) - The directory name inside the package directory where the modules are located.
 
 
 **Returns**

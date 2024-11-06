@@ -161,7 +161,7 @@ the second colour.
 
 
 ```lua
-colour:interpolate(rgb1, rgb2, step)
+colour:interpolate(rgb1, rgb2, factor)
 ```
 
 **Parameters**
@@ -170,7 +170,7 @@ colour:interpolate(rgb1, rgb2, step)
 
 - `rgb2` (`table`) - The second RGB colour as a table with three elements: red, green, and blue.
 
-- `step` (`number`) - The step value between 1 and 100.
+- `factor` (`number`) - The step value between 0 and 1.
 
 
 **Returns**

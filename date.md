@@ -8,6 +8,10 @@ minutes, and seconds.
 If the optional argument is provided, it will be used as the format
 string as 5m 50s
 
+If you pass a negative number of seconds, the result will begin from 24
+hours and subtract the seconds instead of adding from 00:00:00, giving
+you a result relative to the end of the day.
+
 Ripped off from https://github.com/Mudlet/Mudlet/blob/development/src/mudlet-lua/lua/Other.lua
 But doesn't force colours into the output.
 
