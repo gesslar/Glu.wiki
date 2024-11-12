@@ -1,11 +1,11 @@
 # timer
 
-## timer:kill_multi
+## timer.kill_multi
 
 Kills a multi timer by name.
 
 ```lua
-timer:kill_multi(name)
+timer.kill_multi(name)
 ```
 
 **Parameters**
@@ -23,13 +23,13 @@ timer:kill_multi(name)
 timer.kill_multi("Greetings")
 ```
 
-## timer:multi
+## timer.multi
 
 Creates nested timers and returns true if successful.
 
 
 ```lua
-timer:multi(name, def, delay)
+timer.multi(name, def, delay)
 ```
 
 **Parameters**

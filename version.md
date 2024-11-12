@@ -1,6 +1,6 @@
 # version
 
-## version:compare
+## version.compare
 
 Compares two version strings. They can be a number, or a string. If a
 string, then it can be a string representation of a number or a semver
@@ -8,7 +8,7 @@ string.
 
 
 ```lua
-version:compare(version1, version2)
+version.compare(version1, version2)
 ```
 
 **Parameters**
@@ -25,7 +25,7 @@ version:compare(version1, version2)
 **Examples**
 
 ```lua
-version:compare("1.0.0", "2.0.0")
+version.compare("1.0.0", "2.0.0")
 -- -1
 ```
 

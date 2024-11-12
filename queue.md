@@ -1,13 +1,13 @@
 # queue
 
-## queue:get
+## queue.get
 
 Retrieves a queue object by its identifier. If no queue is found, nil is
 returned, otherwise the queue object is returned.
 
 
 ```lua
-queue:get(id)
+queue.get(id)
 ```
 
 **Parameters**
@@ -48,13 +48,13 @@ queue.new(funcs)
 local queue = queue.new(parent).new({})
 ```
 
-## queue:push
+## queue.push
 
 Add a function to the end of a queue by its identifier.
 
 
 ```lua
-queue:push(id, f)
+queue.push(id, f)
 ```
 
 **Parameters**

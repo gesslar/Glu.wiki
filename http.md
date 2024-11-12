@@ -1,6 +1,6 @@
 # http
 
-## http:delete
+## http.delete
 
 Makes a DELETE request to the given URL.
 
@@ -11,7 +11,7 @@ The options table may consist of the following keys:
 
 
 ```lua
-http:delete(options, cb)
+http.delete(options, cb)
 ```
 
 **Parameters**
@@ -28,12 +28,12 @@ http:delete(options, cb)
 **Examples**
 
 ```lua
-http:delete({
+http.delete({
   url = "http://example.com/file.txt"
 }, function(response) end)
 ```
 
-## http:download
+## http.download
 
 Downloads a file from the given URL and saves it to the specified path.
 You may certainly also use the `get` or `request` methods to download a
@@ -42,7 +42,7 @@ for you.
 
 
 ```lua
-http:download(options, cb)
+http.download(options, cb)
 ```
 
 **Parameters**
@@ -59,13 +59,13 @@ http:download(options, cb)
 **Examples**
 
 ```lua
-http:download({
+http.download({
   url = "http://example.com/file.txt",
   saveTo = "path/to/file.txt"
 }, function(response) end)
 ```
 
-## http:get
+## http.get
 
 Makes a GET request to the given URL.
 
@@ -76,7 +76,7 @@ The options table may consist of the following keys:
 
 
 ```lua
-http:get(options, cb)
+http.get(options, cb)
 ```
 
 **Parameters**
@@ -93,12 +93,12 @@ http:get(options, cb)
 **Examples**
 
 ```lua
-http:get({
+http.get({
   url = "http://example.com/file.txt"
 }, function(response) end)
 ```
 
-## http:post
+## http.post
 
 Makes a POST request to the given URL.
 
@@ -109,7 +109,7 @@ The options table may consist of the following keys:
 
 
 ```lua
-http:post(options, cb)
+http.post(options, cb)
 ```
 
 **Parameters**
@@ -126,12 +126,12 @@ http:post(options, cb)
 **Examples**
 
 ```lua
-http:post({
+http.post({
   url = "http://example.com/file.txt"
 }, function(response) end)
 ```
 
-## http:put
+## http.put
 
 Makes a PUT request to the given URL.
 
@@ -142,7 +142,7 @@ The options table may consist of the following keys:
 
 
 ```lua
-http:put(options, cb)
+http.put(options, cb)
 ```
 
 **Parameters**
@@ -159,12 +159,12 @@ http:put(options, cb)
 **Examples**
 
 ```lua
-http:put({
+http.put({
   url = "http://example.com/file.txt"
 }, function(response) end)
 ```
 
-## http:request
+## http.request
 
 Makes a request to the given URL. Use this option for any HTTP method
 that is not: `GET`, `POST`, `PUT`, or `DELETE`.
@@ -177,14 +177,14 @@ The options table may consist of the following keys:
 
 
 ```lua
-http:request(options, cb)
+http.request(options, cb)
 ```
 
 **Parameters**
 
 - `options` (`table`) - The options for the request.
 
-- `cb` (`function`) - The callback function.
+- `cb` (`function|nil`) - The callback function.
 
 
 **Returns**
@@ -194,7 +194,7 @@ http:request(options, cb)
 **Examples**
 
 ```lua
-http:request({
+http.request({
   url = "http://example.com/file.txt"
 }, function(response) end)
 ```

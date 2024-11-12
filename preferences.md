@@ -1,13 +1,13 @@
 # preferences
 
-## preferences:load_prefs
+## preferences.load
 
 Loads preferences from a file. If a package name is provided, it will be
 used to construct the path. Otherwise, the file will be loaded from the
 profile directory.
 
 ```lua
-preferences:load_prefs(pkg, file, defaults)
+preferences.load(pkg, file, defaults)
 ```
 
 **Parameters**
@@ -27,20 +27,20 @@ preferences:load_prefs(pkg, file, defaults)
 
 ```lua
 -- Load preferences from the "my_package" package
-preferences:load_prefs("my_package", "settings.json", {
+preferences.load_prefs("my_package", "settings.json", {
   default_value = 1,
   another_value = "hello"
 })
 ```
 
-## preferences:save_prefs
+## preferences.save
 
 Saves preferences to a file. If a package name is provided, it will be
 used to construct the path. Otherwise, the file will be saved to the
 profile directory.
 
 ```lua
-preferences:save_prefs(pkg, file, prefs)
+preferences.save(pkg, file, prefs)
 ```
 
 **Parameters**
@@ -55,7 +55,7 @@ preferences:save_prefs(pkg, file, prefs)
 **Examples**
 
 ```lua
-preferences:save_prefs("my_package", "settings.json", {
+preferences.save_prefs("my_package", "settings.json", {
   default_value = 1,
   another_value = "hello"
 })

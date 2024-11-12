@@ -2,7 +2,7 @@
 
 ## glu.new
 
-Constructor for the Glu class.
+Constructor for Glu.
 
 ```lua
 glu.new(pkg, module_dir_name)
@@ -14,8 +14,4 @@ glu.new(pkg, module_dir_name)
 
 - `module_dir_name` (`string|nil`) - The directory name inside the package directory where the modules are located.
 
-
-**Returns**
-
-`table` - The Glu instance.
 

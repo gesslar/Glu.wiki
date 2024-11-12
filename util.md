@@ -1,12 +1,12 @@
 # util
 
-## util:generate_uuid
+## util.generate_uuid
 
 Generates a version 4 UUID based on random numbers.
 
 
 ```lua
-util:generate_uuid()
+util.generate_uuid()
 ```
 
 **Returns**

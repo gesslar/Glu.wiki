@@ -1,11 +1,11 @@
 # number
 
-## number:clamp
+## number.clamp
 
 Clamps a number within a range.
 
 ```lua
-number:clamp(num, min, max)
+number.clamp(num, min, max)
 ```
 
 **Parameters**
@@ -21,12 +21,19 @@ number:clamp(num, min, max)
 
 `number` - The clamped number.
 
-## number:is_approximate
+**Examples**
+
+```lua
+number.clamp(10, 1, 100)
+-- 10
+```
+
+## number.is_approximate
 
 Checks if two numbers are approximately equal within a percentage tolerance.
 
 ```lua
-number:is_approximate(a, b, percent_tolerance)
+number.is_approximate(a, b, percent_tolerance)
 ```
 
 **Parameters**
@@ -42,12 +49,19 @@ number:is_approximate(a, b, percent_tolerance)
 
 `boolean` - True if the numbers are approximately equal, false otherwise.
 
-## number:lerp
+**Examples**
+
+```lua
+number.is_approximate(10, 11, 10)
+-- true
+```
+
+## number.lerp
 
 Linearly interpolates between two numbers.
 
 ```lua
-number:lerp(a, b, t)
+number.lerp(a, b, t)
 ```
 
 **Parameters**
@@ -63,12 +77,122 @@ number:lerp(a, b, t)
 
 `number` - The interpolated value.
 
-## number:map
+**Examples**
+
+```lua
+number.lerp(0, 100, 0.5)
+-- 50
+```
+
+## number.lerp_ease_in
+
+Eases a number in towards a target value.
+
+```lua
+number.lerp_ease_in(start, end_val, t)
+```
+
+**Parameters**
+
+- `start` (`number`) - The starting value.
+
+- `end_val` (`number`) - The target value.
+
+- `t` (`number`) - The interpolation factor (between 0 and 1).
+
+
+**Returns**
+
+`number` - The eased value.
+
+**Examples**
+
+```lua
+
+## number.lerp_ease_out
+
+Eases a number out towards a target value.
+
+```lua
+number.lerp_ease_out(start, end_val, t)
+```
+
+**Parameters**
+
+- `start` (`number`) - The starting value.
+
+- `end_val` (`number`) - The target value.
+
+- `t` (`number`) - The interpolation factor (between 0 and 1).
+
+
+**Returns**
+
+`number` - The eased value.
+
+**Examples**
+
+```lua
+
+## number.lerp_smooth
+
+Smoothly interpolates between two numbers using a cubic function.
+
+```lua
+number.lerp_smooth(start, end_val, t)
+```
+
+**Parameters**
+
+- `start` (`number`) - The starting value.
+
+- `end_val` (`number`) - The ending value.
+
+- `t` (`number`) - The interpolation factor (between 0 and 1).
+
+
+**Returns**
+
+`number` - The interpolated value.
+
+**Examples**
+
+```lua
+number.lerp_smooth(0, 100, 0.5)
+-- 50
+```
+
+## number.lerp_smoother
+
+Smoothly interpolates between two numbers using a quintic function.
+
+```lua
+number.lerp_smoother(start, end_val, t)
+```
+
+**Parameters**
+
+- `start` (`number`) - The starting value.
+
+- `end_val` (`number`) - The ending value.
+
+- `t` (`number`) - The interpolation factor (between 0 and 1).
+
+
+**Returns**
+
+`number` - The interpolated value.
+
+**Examples**
+
+```lua
+
+## number.map
 
 Maps a number from one range to another.
 
 ```lua
-number:map(value, in_min, in_max, out_min, out_max)
+number.map(value, in_min, in_max, out_min, out_max)
 ```
 
 **Parameters**
@@ -88,39 +212,60 @@ number:map(value, in_min, in_max, out_min, out_max)
 
 `number` - The mapped number.
 
-## number:max
+**Examples**
+
+```lua
+number.map(50, 0, 100, 0, 100)
+-- 50
+```
+
+## number.max
 
 Returns the maximum value in a list of numbers or a table.
 @param ... number|number[] - Either a list of numbers or a single table of numbers.
 
 ```lua
-number:max()
+number.max()
 ```
 
 **Returns**
 
 `number` - The maximum value.
 
-## number:min
+**Examples**
+
+```lua
+number.max(1, 2, 3)
+-- 3
+```
+
+## number.min
 
 Returns the minimum value in a list of numbers or a table.
 @param ... number|table[] - Either a list of numbers or a single table of numbers.
 
 ```lua
-number:min()
+number.min()
 ```
 
 **Returns**
 
 `number` - The minimum value.
 
-## number:round
+**Examples**
+
+```lua
+number.min(1, 2, 3)
+-- 1
+```
+
+## number.round
 
 Rounds a number to a specified number of decimal places.
 
 
 ```lua
-number:round(num, digits)
+number.round(num, digits)
 ```
 
 **Parameters**
@@ -137,16 +282,16 @@ number:round(num, digits)
 **Examples**
 
 ```lua
-number:round(3.14159, 2)
+number.round(3.14159, 2)
 -- 3.14
 ```
 
-## number:sign
+## number.sign
 
 Returns the sign of a number.
 
 ```lua
-number:sign(num)
+number.sign(num)
 ```
 
 **Parameters**
@@ -157,4 +302,31 @@ number:sign(num)
 **Returns**
 
 `number` - -1 if num is negative, 1 if positive, and 0 if zero.
+
+**Examples**
+
+```lua
+number.sign(10)
+-- 1
+```
+
+## number.sum
+
+Sums a list of numbers.
+@param ... number[] - The numbers to sum.
+
+```lua
+number.sum()
+```
+
+**Returns**
+
+`number` - The sum of the numbers.
+
+**Examples**
+
+```lua
+number.sum(1, 2, 3)
+-- 6
+```
 
