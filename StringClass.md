@@ -13,18 +13,6 @@ Appends one string to another if it is not already present.
 
 `string` - The resulting string.
 
-## string.capitalize
-
-Capitalizes the first character of a string.
-
-**Parameters**
-
-- `str` (`string`) - The string to capitalize.
-
-**Returns**
-
-`string` - The capitalized string.
-
 ## string.contains
 
 Checks if a string contains a pattern. This function uses PCRE regex. The
