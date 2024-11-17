@@ -14,3 +14,4 @@ parameter is provided, the result is returned as a single string.
 **Returns**
 
 `string[]|string` - The resulting string or table of strings.
+

@@ -538,6 +538,10 @@ weak values, "k" for weak keys, and "kv" or "vk" for weak keys and
 values.
 
 
+**Parameters**
+
+- `opt` (`string?`) - The reference type.
+
 **Returns**
 
 `table` - A new table with weak references.
@@ -548,9 +552,6 @@ values.
 table.new_weak("v")
 -- A table with weak value references
 ```
-
-@param opt s
-@tring? - The reference type.
 
 ## table.object
 

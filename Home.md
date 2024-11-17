@@ -42,13 +42,10 @@ subdirectory of your resources directory, for example `src/resources/glu`.
 
 ### Basic Usage
 
-```lua
-
 #### As a standalone package
 
 ```lua
-local MyModuleTable.glu = MyModuleTable.glu or
-  Glu.new("MyPackageName")
+local MyModuleTable.glu = MyModuleTable.glu or Glu("MyPackageName")
 ```
 
 #### Including in your package
@@ -60,10 +57,7 @@ local glu_dir = "Glu"
 _G[package_name] = _G[package_name] or
   require("__PKGNAME__/"..glu_dir.."/glu"). -- Load Glu from path relative to your
                                             -- package's root
-  new(package_name, glu_dir)                -- Instantiate Glu with your package name
-                                            -- and the directory name where the modules
-                                            -- are located. If omitted, the default
-                                            -- is "Glu"
+  ("package_name")                          -- Instantiate Glu with your package name
 
 -- Time formatting
 local hours, minutes, seconds = glu.date.shms(3665)  -- "01", "01", "05"
@@ -82,93 +76,103 @@ local content = glu.fd.read_file("test.txt")
 
 ### Creating a Module
 ```lua
-local script_name = "my_module"
-local class_name = script_name:title() .. "Class"
-local deps = { "table", "valid" }
+local TryClass = Glu.glass.register({
+  name = "try",                  -- Required: The module name used to access via anchor
+  class_name = "TryClass",       -- Required: The class name for the module
+  dependencies = {"table"},      -- Optional: Other Glu glass names needed
+  inherit_from = nil,            -- Optional: Specify a Glass to inherit from
+  call = "clone",                -- Optional: Function to call when instantiating
 
-local mod = GluClass.create_class(class_name, nil, script_name, {
-  type = script_name,
-  dependencies = deps,
+  setup = function(___, self)    -- Required for functionality
+    -- Add methods to your module
+    function self.example_method(arg1, arg2)
+      -- Access validation through ___.v
+      ___.v.type(arg1, "number", 1, false)
+      ___.v.type(arg2, "string", 2, false)
+
+      -- Use other modules through the anchor
+      return ___.string.capitalize(arg2)
+    end
+  end,
+
+  -- Optional: Add validation functions
+  valid = function(___, self)
+    return {
+      custom_validation = function(value, argument_index, nil_allowed)
+        if nil_allowed and value == nil then
+          return
+        end
+
+        local last = ___.get_last_traceback_line()
+        assert(some_condition, "Invalid value to argument " ..
+          argument_index .. " in\n" .. last)
+      end
+    }
+  end
 })
-
--- Add methods to your module
-mod.add_two_numbers = function(___, arg1, arg2)
-  -- Validate inputs using the anchor
-  ___.valid.type(arg1, "number", 1, false)
-  ___.valid.type(arg2, "number", 2, false)
-
-  -- Use other modules through the anchor
-  return ___.number.sum(arg1, arg2)
-end
-
-mod.get_script_name = function(____)
-  -- Access other modules through the anchor
-  return ___.string.capitalize(self.script_name)
-end
-
--- Register with Glu
-raiseEvent("glu_module_loaded", script_name, mod)
-return mod
-```
-
-Using your new module
-
-```lua
-local result = glu.my_module.add_two_numbers(1, 2)
-local script_name = glu.my_module:get_script_name()
 ```
 
 ### The Anchor System
 
-The anchor (`___`) provides easy access to all Glu modules without deep
-chaining. Every module method receives the anchor as its first parameter,
-giving access to all other modules:
+Every module in Glu has access to an anchor (`___`) through closure, which provides
+seamless access to all other registered modules and validation functions:
 
 ```lua
-mod.complex_operation = function(___, input)
-  -- Access any module through the anchor
-  if ___.table.includes(input, "test") then
-    return ___.date.shms(___.number.round(input[1]))
+setup = function(___, self)    -- The anchor is passed to setup
+  function self.complex_operation(input)
+    -- Access any module through the anchor
+    if ___.table.includes(input, "test") then
+      return ___.date.shms(___.number.round(input[1]))
+    end
+  end
+
+  function self.validated_operation(num1, num2)
+    -- Access validations through ___.v
+    ___.v.type(num1, "number", 1, false)  -- Mandatory
+    ___.v.type(num2, "number", 2, true)   -- Optional
+
+    return ___.number.round(num1/num2, 2)
   end
 end
 ```
 
-If you are using the `:` syntax, the anchor is passed as the second parameter,
-and the implied `self` is the first:
-
-```lua
-
-mod.default_value = 10
-
-mod.complex_operation = function(____, num1, num2)
-  ___.valid.type(num1, "number", 1, false) -- Mandatory
-  ___.valid.type(num2, "number", 2, true)  -- Optional
-
-  num2 = num2 or self.default_value
-
-  -- Access any module through the anchor
-  return ___.number.round(num1/num2, 2)
-end
-
-local result = glu.my_module:complex_operation(10)
-```
-
 ### Dependencies
 
-Declare module dependencies in the deps table. Glu ensures dependencies are
-available before module initialization:
+Declare module dependencies in the registration object. Dependencies refer to other
+Glu glass names that your module needs to access through the anchor:
 
 ```lua
-local deps = { "table", "valid", "number" }
+dependencies = {"table", "string", "number"}
+```
+
+### Validation Functions
+
+Modules can provide their own validation functions by including a `valid` function
+in their registration. These functions become available through the anchor's `v`
+table:
+
+```lua
+valid = function(___, self)
+  return {
+    my_validator = function(value, argument_index, nil_allowed)
+      -- Validation logic here
+    end
+  }
+end
+
+-- Usage in other modules
+___.v.my_validator(value, 1, false)
 ```
 
 ### Best Practices
+
 - Use the anchor (`___`) for cross-module access
-- Declare all dependencies
+- Declare all required dependencies
 - Keep methods focused and pure
-- Use validation for method inputs
-- Follow the established module pattern
+- Use validation through `___.v` for method inputs
+- Follow the established module registration pattern
 - Add documentation for all methods
 
 ## License
+
 IDGAF

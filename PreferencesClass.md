@@ -34,12 +34,11 @@ profile directory.
 
 - `pkg` (`string?`) - The package name. (Optional. Default is nil.)
 - `file` (`string`) - The file name.
+- `prefs` (`table`) - The preferences to save.
 
 **Examples**
 
 ```lua
 preferences.save("my_package", "settings", { default_value = 1 })
 ```
-
-@param prefs table # The preferences to save.
 
