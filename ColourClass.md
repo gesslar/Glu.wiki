@@ -205,11 +205,11 @@ number between the two colours, with 0 being the first colour and 100 being
 the second colour.
 
 Available interpolation methods are:
-- linear
-- smooth (default)
-- smoother
-- ease_in
-- ease_out
+- `linear`
+- `smooth` (default)
+- `smoother`
+- `ease_in`
+- `ease_out`
 
 
 **Parameters**
